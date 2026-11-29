@@ -1079,7 +1079,7 @@
 
 .case-study-markdown .cs-bar {
   display: grid;
-  grid-template-columns: 9.75rem 1fr 2rem;
+  grid-template-columns: 13rem 1fr 2rem;
   align-items: center;
   gap: 0.75rem;
   font-size: 0.875rem;
@@ -1130,6 +1130,29 @@
   color: var(--color-foreground);
   font-family: var(--font-display);
   text-align: right;
+}
+
+/* Phones: label on its own line so the bar gets the full card width */
+@media (max-width: 639px) {
+  .case-study-markdown .cs-bars {
+    gap: 0.85rem;
+  }
+  .case-study-markdown .cs-bar {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.4rem;
+  }
+  .case-study-markdown .cs-bar-who {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .case-study-markdown .cs-bar b {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .case-study-markdown .cs-bar .cs-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }
 
 .case-study-markdown .cs-guide {

@@ -38,11 +38,13 @@ function Home() {
         <section className="relative overflow-hidden bg-gradient-to-b from-background via-muted/50 to-background px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-28">
           <HeroBackground />
           <div className="relative mx-auto w-full max-w-6xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-foreground shadow-[0_2px_10px_rgba(0,0,0,0.02)] backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {site.availability}
-            </p>
-            <h1 className="mt-8 max-w-4xl font-display text-4xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            {site.availability && (
+              <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-foreground shadow-[0_2px_10px_rgba(0,0,0,0.02)] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                {site.availability}
+              </p>
+            )}
+            <h1 className="max-w-4xl font-display text-4xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               {site.tagline}
             </h1>
             <p className="mt-6 max-w-[55ch] text-base leading-relaxed text-muted-foreground sm:text-lg">

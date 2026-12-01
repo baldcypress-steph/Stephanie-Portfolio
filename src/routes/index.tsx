@@ -39,15 +39,15 @@ function Home() {
           <HeroBackground />
           <div className="relative mx-auto w-full max-w-6xl">
             {site.availability && (
-              <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-foreground shadow-[0_2px_10px_rgba(0,0,0,0.02)] backdrop-blur-md">
+              <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/80 px-4 py-1.5 type-label text-foreground shadow-[0_2px_10px_rgba(0,0,0,0.02)] backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 {site.availability}
               </p>
             )}
-            <h1 className="max-w-4xl font-display text-4xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl type-display text-foreground">
               {site.tagline}
             </h1>
-            <p className="mt-6 max-w-[55ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-6 max-w-[55ch] type-lead text-muted-foreground">
               {site.role} based in {site.location}.
             </p>
 
@@ -58,10 +58,10 @@ function Home() {
           <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 sm:grid-cols-2 sm:px-8">
             {site.capabilities.map((c) => (
               <div key={c.title}>
-                <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                <h2 className="type-h4 text-foreground">
                   {c.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
+                <p className="mt-2 type-small text-muted-foreground">{c.body}</p>
               </div>
             ))}
           </div>
@@ -72,7 +72,7 @@ function Home() {
           className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24"
         >
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
-            <h2 className="min-w-0 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <h2 className="min-w-0 type-h2 text-foreground">
               Selected work
             </h2>
           </div>

@@ -46,7 +46,7 @@ function CaseStudyNotFound() {
     <div className="min-h-screen overflow-x-clip bg-background">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8">
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground">Case study not found</h1>
+        <h1 className="type-h2 text-foreground">Case study not found</h1>
         <TextLink to="/" className="mt-6">
           ← Back to all work
         </TextLink>
@@ -59,8 +59,8 @@ function CaseStudyNotFound() {
 function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-[0.16em] text-muted-foreground">{label}</dt>
-      <dd className="mt-1 text-sm font-semibold text-foreground">{value}</dd>
+      <dt className="type-label text-muted-foreground">{label}</dt>
+      <dd className="mt-1 type-small font-semibold text-foreground">{value}</dd>
     </div>
   );
 }
@@ -83,13 +83,13 @@ function CaseStudyPage() {
       <main>
         <header className="relative mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
           <div className="pointer-events-none absolute left-[-10%] top-[-10%] -z-10 h-[40%] w-[40%] rounded-full bg-blue-50/50 blur-[140px]" />
-          <TextLink to="/" muted className="text-sm">
+          <TextLink to="/" muted className="type-small">
             ← All work
           </TextLink>
-          <h1 className="mt-6 max-w-4xl font-display text-4xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-6xl">
+          <h1 className="mt-6 max-w-4xl type-display text-foreground">
             {study.title}
           </h1>
-          <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-[55ch] type-lead text-muted-foreground">
             {study.subtitle}
           </p>
 
@@ -113,20 +113,20 @@ function CaseStudyPage() {
 
         <article className="mx-auto w-full max-w-2xl px-5 py-16 sm:px-8 sm:py-24">
           <section>
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Overview</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{study.overview}</p>
+            <h2 className="type-h2 text-foreground">Overview</h2>
+            <p className="mt-4 type-body text-muted-foreground">{study.overview}</p>
             {study.context ? (
-              <p className="mt-4 leading-relaxed text-muted-foreground">{study.context}</p>
+              <p className="mt-4 type-body text-muted-foreground">{study.context}</p>
             ) : null}
           </section>
 
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">The problem</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{study.problem}</p>
+            <h2 className="type-h2 text-foreground">The problem</h2>
+            <p className="mt-4 type-body text-muted-foreground">{study.problem}</p>
             {study.problemPoints?.length ? (
               <ul className="mt-6 space-y-3 border-l-2 border-accent/40 pl-5">
                 {study.problemPoints.map((p) => (
-                  <li key={p} className="text-sm leading-relaxed text-muted-foreground">
+                  <li key={p} className="type-small text-muted-foreground">
                     {p}
                   </li>
                 ))}
@@ -136,14 +136,14 @@ function CaseStudyPage() {
 
           {study.goals?.length ? (
             <section className="mt-14">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Goals</h2>
+              <h2 className="type-h2 text-foreground">Goals</h2>
               <ol className="mt-6 space-y-4">
                 {study.goals.map((g, i) => (
                   <li key={g} className="flex gap-4">
                     <span className="font-display text-sm font-semibold text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="leading-relaxed text-muted-foreground">{g}</span>
+                    <span className="type-body text-muted-foreground">{g}</span>
                   </li>
                 ))}
               </ol>
@@ -152,8 +152,8 @@ function CaseStudyPage() {
 
           {study.research ? (
             <section className="mt-14">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Research</h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">{study.research.summary}</p>
+              <h2 className="type-h2 text-foreground">Research</h2>
+              <p className="mt-4 type-body text-muted-foreground">{study.research.summary}</p>
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
                 {study.research.findings.map((f) => (
                   <div
@@ -161,10 +161,10 @@ function CaseStudyPage() {
                     className="rounded-xl border border-white/60 bg-gradient-to-br from-card to-secondary/50 p-5 shadow-card"
                     style={{ backdropFilter: "blur(24px) saturate(140%)" }}
                   >
-                    <h3 className="font-display text-base font-semibold tracking-tight text-foreground">
+                    <h3 className="type-h4 text-foreground">
                       {f.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                    <p className="mt-2 type-small text-muted-foreground">{f.body}</p>
                   </div>
                 ))}
               </div>
@@ -172,23 +172,23 @@ function CaseStudyPage() {
           ) : null}
 
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Process</h2>
+            <h2 className="type-h2 text-foreground">Process</h2>
             <ol className="mt-8 space-y-16">
               {study.process.map((block, i) => (
                 <li key={block.heading}>
-                  <p className="text-xs uppercase tracking-[0.16em] text-accent">
+                  <p className="type-label text-accent">
                     Step {String(i + 1).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-2 type-h3 text-foreground">
                     {block.heading}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{block.body}</p>
+                  <p className="mt-3 type-body text-muted-foreground">{block.body}</p>
                   {block.bullets?.length ? (
                     <ul className="mt-4 space-y-2">
                       {block.bullets.map((b) => (
                         <li
                           key={b}
-                          className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+                          className="flex gap-3 type-small text-muted-foreground"
                         >
                           <span aria-hidden className="text-accent">
                             —
@@ -211,7 +211,7 @@ function CaseStudyPage() {
                             className="w-full rounded-xl border border-white/60 bg-muted object-cover shadow-card"
                           />
                           {image.alt ? (
-                            <figcaption className="mt-2 text-xs text-muted-foreground">
+                            <figcaption className="mt-2 type-caption text-muted-foreground">
                               {image.alt}
                             </figcaption>
                           ) : null}
@@ -228,7 +228,7 @@ function CaseStudyPage() {
                         height={900}
                         className="w-full rounded-xl border border-white/60 bg-muted object-cover shadow-card"
                       />
-                      <figcaption className="mt-2 text-xs text-muted-foreground">
+                      <figcaption className="mt-2 type-caption text-muted-foreground">
                         {block.imageAlt ?? block.heading}
                       </figcaption>
                     </figure>
@@ -240,14 +240,14 @@ function CaseStudyPage() {
 
           {study.decisions?.length ? (
             <section className="mt-14">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+              <h2 className="type-h2 text-foreground">
                 Key decisions & trade-offs
               </h2>
               <dl className="mt-8 space-y-8">
                 {study.decisions.map((d) => (
                   <div key={d.title} className="border-t border-border/60 pt-5">
-                    <dt className="font-display text-lg font-semibold tracking-tight text-foreground">{d.title}</dt>
-                    <dd className="mt-2 leading-relaxed text-muted-foreground">{d.body}</dd>
+                    <dt className="type-h4 text-foreground">{d.title}</dt>
+                    <dd className="mt-2 type-body text-muted-foreground">{d.body}</dd>
                   </div>
                 ))}
               </dl>
@@ -257,25 +257,25 @@ function CaseStudyPage() {
           <section className="relative mt-14 overflow-hidden rounded-2xl border border-white/60 bg-gradient-to-br from-card to-secondary/50 p-8 shadow-card" style={{ backdropFilter: "blur(24px) saturate(140%)" }}>
             <div className="pointer-events-none absolute right-[-10%] top-[-20%] h-[60%] w-[60%] rounded-full bg-purple-50/40 blur-[100px]" />
             <div className="relative">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Results</h2>
+              <h2 className="type-h2 text-foreground">Results</h2>
               <dl className="mt-6 grid gap-6 sm:grid-cols-3">
                 {study.results.map((r) => (
                   <div key={r.label}>
                     <dt className="font-display text-3xl font-semibold text-accent">{r.metric}</dt>
-                    <dd className="mt-1 text-sm text-muted-foreground">{r.label}</dd>
+                    <dd className="mt-1 type-small text-muted-foreground">{r.label}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-6 leading-relaxed text-muted-foreground">{study.outcome}</p>
+              <p className="mt-6 type-body text-muted-foreground">{study.outcome}</p>
             </div>
           </section>
 
           {study.testimonial ? (
             <figure className="mt-14 border-l-2 border-accent pl-6">
-              <blockquote className="font-display text-xl leading-relaxed tracking-tight text-foreground">
+              <blockquote className="type-quote text-foreground">
                 “{study.testimonial.quote}”
               </blockquote>
-              <figcaption className="mt-3 text-sm text-muted-foreground">
+              <figcaption className="mt-3 type-caption text-muted-foreground">
                 {study.testimonial.author}
               </figcaption>
             </figure>
@@ -283,12 +283,12 @@ function CaseStudyPage() {
 
           {study.learnings?.length ? (
             <section className="mt-14">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+              <h2 className="type-h2 text-foreground">
                 What I took away
               </h2>
               <ul className="mt-6 space-y-3">
                 {study.learnings.map((l) => (
-                  <li key={l} className="flex gap-3 leading-relaxed text-muted-foreground">
+                  <li key={l} className="flex gap-3 type-body text-muted-foreground">
                     <span aria-hidden className="text-accent">
                       →
                     </span>
@@ -300,20 +300,20 @@ function CaseStudyPage() {
           ) : null}
 
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">Reflection</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{study.reflection}</p>
+            <h2 className="type-h2 text-foreground">Reflection</h2>
+            <p className="mt-4 type-body text-muted-foreground">{study.reflection}</p>
           </section>
 
           {next && next.slug !== study.slug ? (
             <nav className="mt-16 border-t border-border/60 pt-8">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="type-label text-muted-foreground">
                 Next case study
               </p>
               <TextLink
                 to="/work/$slug"
                 params={{ slug: next.slug }}
                 showArrow
-                className="mt-2 font-display text-2xl font-semibold tracking-tight"
+                className="mt-2 type-h3"
               >
                 {next.title}
               </TextLink>
@@ -338,22 +338,22 @@ function AgoCaseStudyPage({ study }: { study: CaseStudy }) {
           <div className="pointer-events-none absolute left-[-8%] top-[-20%] h-[80%] w-[48%] rounded-full bg-blue-50/70 blur-[140px]" />
           <div className="pointer-events-none absolute bottom-[-30%] right-[-5%] h-[80%] w-[42%] rounded-full bg-purple-50/70 blur-[130px]" />
           <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
-            <TextLink to="/" muted className="text-sm">
+            <TextLink to="/" muted className="type-small">
               ← All work
             </TextLink>
             <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                <p className="type-label text-accent">
                   Case study · {study.year}
                 </p>
-                <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                <h1 className="mt-5 max-w-4xl type-display text-foreground">
                   {study.title}
                 </h1>
-                <p className="mt-7 max-w-[58ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                <p className="mt-7 max-w-[58ch] type-lead text-muted-foreground">
                   {study.subtitle}
                 </p>
               </div>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border/70 pt-5 text-sm lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border/70 pt-5 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 type-small">
                 <Meta label="Role" value={study.role} />
                 <Meta label="Timeline" value={study.timeline} />
                 <Meta label="Methods" value="Competitive analysis, interviews, contextual inquiry, netnography" />
@@ -437,7 +437,7 @@ function CaseStudySideNav({ sections }: { sections: SideNavSection[] }) {
   return (
     <nav aria-label="On this page" className="cs-sidenav hidden xl:block">
       <div className="sticky top-28 py-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="type-label text-muted-foreground">
           On this page
         </p>
         <ol className="mt-4 border-l border-border/70">
@@ -484,22 +484,22 @@ function RecalculatingDiaryStudyPage({ study }: { study: CaseStudy }) {
           <div className="pointer-events-none absolute left-[-8%] top-[-20%] h-[80%] w-[48%] rounded-full bg-blue-50/70 blur-[140px]" />
           <div className="pointer-events-none absolute bottom-[-30%] right-[-5%] h-[80%] w-[42%] rounded-full bg-purple-50/70 blur-[130px]" />
           <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
-            <TextLink to="/" muted className="text-sm">
+            <TextLink to="/" muted className="type-small">
               ← All work
             </TextLink>
             <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                <p className="type-label text-accent">
                   Case study · {study.year}
                 </p>
-                <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                <h1 className="mt-5 max-w-4xl type-display text-foreground">
                   {study.title}
                 </h1>
-                <p className="mt-7 max-w-[58ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                <p className="mt-7 max-w-[58ch] type-lead text-muted-foreground">
                   {study.subtitle}
                 </p>
               </div>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border/70 pt-5 text-sm lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border/70 pt-5 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 type-small">
                 <Meta label="Role" value={study.role} />
                 <Meta label="Timeline" value={study.timeline} />
                 <Meta label="Team" value={study.team} />

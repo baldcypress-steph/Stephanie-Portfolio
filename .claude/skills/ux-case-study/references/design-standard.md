@@ -11,9 +11,9 @@ Both live case studies follow this standard: `ago-case-study.md` (multi-part) an
 ## Rules that apply everywhere
 
 1. **Cards in a set look identical.** No purple top border, number or label on one card just to emphasize it. A highlight is only allowed when it means something the reader needs, and you say why: the subject in a comparison (the AGO card among peers), the biggest bar in a chart, low points on a journey map, the selected tab or problem card.
-2. **Type scale only.** Text sizes come from the site scale: 12, 14, 16, 18, 20, 24, 30, 48, 60, 72px (`0.75rem` … `3.75rem`). Nothing under 12px except reference superscripts.
-3. **One label style.** Small uppercase labels are 12px, weight 600, `letter-spacing: 0.16em`, muted (or accent for section eyebrows and "Key takeaway" / "Why" / "After").
-4. **Headings are bold.** Section and sub-section headlines use Syne, weight 600, `letter-spacing: -0.025em`. Section headlines are 24px on mobile and 30px from 768px.
+2. **Text styles only.** Every piece of text uses one of the ten text styles in `docs/design-system.md` (`type-display`, `type-h2`, `type-h3`, `type-h4`, `type-lead`, `type-quote`, `type-body`, `type-small`, `type-caption`, `type-label`), applied in case study CSS with `@apply type-…;`. No raw `font-size`, `line-height` or `letter-spacing` for text. Nothing under 12px except reference superscripts.
+3. **One label style.** Small uppercase labels are always `type-label` (12px, weight 600, `letter-spacing: 0.16em`): muted, or accent for section eyebrows and "Key takeaway" / "Why" / "After".
+4. **Headings.** Section headlines (the `h3` after a `.cs-eyebrow` or `.cs-part`) use `type-h2`: Syne 600, 24px, 30px from 768px. Sub-sections (`####`) and card headlines use `type-h3` (20px). Titles inside small cards use `type-h4` (16px). Captions are `type-caption` (13px, muted).
 5. **One card shape.** Cards, tables, panels, takeaways, the journey map frame and the cover use `border-radius: var(--radius-card)` (20px), a `1px` white/60% border, `var(--glass-card)` and `var(--shadow-card)`. Images and video inside use `var(--radius)` (12px).
 6. **One numbering style.** Numbers use Syne, weight 600, accent colour: part numbers 48/60px, card numbers (`.cs-num`) 20px, small numbers 12–14px.
 7. **Colours are tokens.** No hex values in new rules; use `var(--color-*)`. Muted text is `#6b7080` (passes WCAG AA).

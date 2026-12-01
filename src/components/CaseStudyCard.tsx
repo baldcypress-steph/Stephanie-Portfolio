@@ -17,21 +17,21 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
         />
         {isComingSoon && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-background/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
-            <span className="rounded-full border border-white/20 bg-background/90 px-4 py-2 font-normal text-foreground shadow-sm">
+            <span className="rounded-full border border-white/20 bg-background/90 px-4 py-2 type-small font-semibold text-foreground shadow-sm">
               Coming soon
             </span>
           </div>
         )}
       </div>
       <div className={`flex flex-1 flex-col gap-3 p-6 ${isComingSoon ? 'opacity-80' : ''}`}>
-        <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="type-label text-muted-foreground">
           {study.role} · {study.year}
         </p>
-        <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-card-foreground">
+        <h3 className="type-h3 text-card-foreground">
           {study.title}
         </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">{study.subtitle}</p>
-        <span className="group/cta mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-semibold text-foreground interactive group-hover:text-accent">
+        <p className="type-small text-muted-foreground">{study.subtitle}</p>
+        <span className="group/cta mt-auto inline-flex items-center gap-1.5 pt-3 type-small font-semibold text-foreground interactive group-hover:text-accent">
           {isComingSoon ? (
             <span className="text-muted-foreground">Coming soon</span>
           ) : (

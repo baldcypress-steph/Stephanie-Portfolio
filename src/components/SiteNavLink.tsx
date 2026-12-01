@@ -3,7 +3,7 @@ import { createLink, type LinkComponent } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 export const navLinkClassName =
-  "rounded-full px-3 py-1.5 text-sm font-semibold interactive hover:text-foreground hover:bg-secondary/80";
+  "rounded-full px-3 py-1.5 type-small font-semibold interactive hover:text-foreground hover:bg-secondary/80";
 
 type BasicNavLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>;
 

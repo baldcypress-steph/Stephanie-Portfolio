@@ -106,7 +106,111 @@
   }
 }
 
-/* --- 4. Custom Utilities --- */
+/* --- 4. Type Scale ---
+   The only text styles on the site. Every piece of text uses one of these,
+   in components (class="type-h2") and in case study CSS (@apply type-h2).
+   Colour is set separately. The only allowed tweak is font-weight on
+   type-small / type-body for emphasis (links, buttons, bold words).
+   Documented in docs/design-system.md. Don't add one-off font sizes. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: 2.25rem; /* 36px */
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+
+  @media (width >= 40rem) {
+    font-size: 3.75rem; /* 60px */
+  }
+
+  @media (width >= 64rem) {
+    font-size: 4.5rem; /* 72px */
+  }
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem; /* 24px */
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+
+  @media (width >= 48rem) {
+    font-size: 1.875rem; /* 30px */
+  }
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: 1rem; /* 16px */
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+
+  @media (width >= 40rem) {
+    font-size: 1.25rem; /* 20px */
+  }
+}
+
+@utility type-quote {
+  font-family: var(--font-display);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+@utility type-small {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* --- 5. Custom Utilities --- */
 @utility glass-card {
   background: var(--glass-card);
   backdrop-filter: blur(24px) saturate(140%);
@@ -184,8 +288,7 @@
   background: color-mix(in srgb, var(--color-popover) 94%, transparent);
   box-shadow: var(--shadow-card-hover);
   color: var(--color-popover-foreground);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  @apply type-caption;
   white-space: normal;
   transform: translate(-50%, 0);
 }
@@ -231,7 +334,7 @@
   background-color: var(--color-foreground);
   color: var(--color-background);
   padding: 0.625rem 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   transition-property: color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-out-soft);
@@ -256,7 +359,7 @@
   background-color: var(--color-card);
   color: var(--color-foreground);
   padding: 0.625rem 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   backdrop-filter: blur(8px);
   transition-property: color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: var(--duration-fast);
@@ -301,9 +404,6 @@
 .case-study-markdown h3,
 .case-study-markdown h4 {
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.025em;
 }
 
 .case-study-markdown h1 {
@@ -313,24 +413,20 @@
 .case-study-markdown h2 {
   margin-top: 6rem;
   margin-bottom: 1.25rem;
-  font-size: 1.5rem;
-  line-height: 1;
+  @apply type-h2;
 }
 
 .case-study-markdown h3 {
   margin-top: 4rem;
   margin-bottom: 0.75rem;
-  font-size: 1.5rem;
-  line-height: 1.1;
+  @apply type-h3;
 }
 
 .case-study-markdown h4 {
   margin-top: 2.5rem;
   margin-bottom: 0.85rem;
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1.2;
+  @apply type-h3;
 }
 
 .case-study-markdown h4 + blockquote {
@@ -339,17 +435,13 @@
   border-left-color: color-mix(in srgb, var(--accent) 35%, transparent);
   padding-left: 1.25rem;
   color: var(--color-muted-foreground);
-  font-family: inherit;
-  font-size: 1rem;
-  line-height: 1.8;
+  @apply type-body;
 }
 
 .case-study-markdown h4 + blockquote strong {
   display: block;
   margin-bottom: 0.65rem;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.35;
+  @apply type-h4;
 }
 
 .case-study-markdown h4 + blockquote p {
@@ -362,8 +454,7 @@
 
 .case-study-markdown p,
 .case-study-markdown li {
-  font-size: 1rem;
-  line-height: 1.8;
+  @apply type-body;
 }
 
 .case-study-markdown p {
@@ -386,8 +477,7 @@
 .case-study-analysis-image figcaption {
   margin-top: 0.75rem;
   color: var(--color-muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-caption;
 }
 
 .case-study-markdown > h1 + em {
@@ -401,8 +491,7 @@
 .case-study-markdown > em {
   display: block;
   margin-bottom: 2rem;
-  font-size: 1.125rem;
-  line-height: 1.6;
+  @apply type-lead;
 }
 
 .case-study-markdown strong {
@@ -445,8 +534,6 @@
 
 .case-study-markdown h3 + ol {
   margin-top: 1.5rem;
-  font-size: 0.875rem;
-  line-height: 1.65;
 }
 
 .case-study-markdown h3 + ol li {
@@ -458,9 +545,12 @@
   border-left: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
   padding-left: 1.25rem;
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1.5;
+  @apply type-quote;
+}
+
+/* A pull quote's paragraphs take the quote style (h4 + blockquote is body text, above) */
+.case-study-markdown blockquote:not(h4 + blockquote) p {
+  font: inherit;
 }
 
 .case-study-markdown table {
@@ -474,7 +564,7 @@
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: var(--radius-card);
   background: var(--glass-card);
-  font-size: 0.875rem;
+  @apply type-small;
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(24px) saturate(140%);
 }
@@ -491,9 +581,7 @@
 
 .case-study-markdown th {
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
+  @apply type-h4;
   background: rgba(255, 255, 255, 0.42);
 }
 
@@ -617,15 +705,12 @@
   margin-bottom: 1.25rem;
   padding: 0;
   color: var(--color-muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-caption;
 }
 
 .case-study-gallery-caption strong {
   color: var(--color-foreground);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 .case-study-image-gallery .case-study-image-grid {
@@ -664,8 +749,7 @@
   display: block;
   padding: 0.65rem 0 0;
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.4;
+  @apply type-caption;
 }
 
 @media (max-width: 640px) {
@@ -777,43 +861,29 @@
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   padding: 1rem 1.25rem 1.15rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-caption;
 }
 
 .case-study-placeholder figcaption strong {
   color: var(--color-foreground);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 /* AGO case study blocks (used inside ago-case-study.md) */
 .case-study-markdown .cs-eyebrow {
   margin-top: 6rem;
   color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 .case-study-markdown > .cs-eyebrow:first-child {
   margin-top: 0;
 }
 
+/* An h3 straight after an eyebrow or part marker is a section heading */
 .case-study-markdown .cs-eyebrow + h3,
 .case-study-markdown .cs-part + h3 {
   margin-top: 0.5rem;
-  font-size: 1.5rem;
-  line-height: 1.15;
-}
-
-@media (min-width: 768px) {
-  .case-study-markdown h2,
-  .case-study-markdown .cs-eyebrow + h3,
-  .case-study-markdown .cs-part + h3 {
-    font-size: 1.875rem;
-  }
+  @apply type-h2;
 }
 
 .case-study-markdown .cs-part {
@@ -824,10 +894,7 @@
   border-top: 1px solid var(--color-border);
   padding-top: 2.5rem;
   color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 .case-study-markdown .cs-part span {
@@ -888,10 +955,7 @@
   align-items: center;
   gap: 0.6rem;
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 .case-study-markdown .cs-label span {
@@ -919,18 +983,19 @@
 .case-study-markdown .cs-big {
   margin-top: 0.85rem !important;
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.3;
+  @apply type-h3;
 }
 
 .case-study-markdown .cs-small,
 .case-study-markdown .cs-tag,
 .case-study-markdown .cs-caption {
   margin-top: 0.5rem !important;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  @apply type-small;
+}
+
+.case-study-markdown .cs-caption {
+  color: var(--color-muted-foreground);
+  @apply type-caption;
 }
 
 .case-study-markdown .cs-num {
@@ -943,19 +1008,13 @@
 
 .case-study-markdown .cs-num span {
   margin-left: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 .case-study-markdown .cs-title {
   margin-top: 0.6rem !important;
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.25;
+  @apply type-h4;
 }
 
 .case-study-markdown .cs-ask {
@@ -963,16 +1022,14 @@
   border-left: 2px solid var(--color-accent);
   padding-left: 0.75rem;
   color: var(--color-foreground);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-small;
 }
 
 .case-study-markdown .cs-card dl {
   display: grid;
   gap: 0.65rem;
   margin-top: 1rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-small;
 }
 
 .case-study-markdown .cs-card dl > div + div {
@@ -983,10 +1040,7 @@
 .case-study-markdown .cs-card dt,
 .case-study-markdown .cs-who {
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 .case-study-markdown .cs-card dd {
@@ -1038,18 +1092,13 @@
   display: block;
   margin-bottom: 0.25rem;
   color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 .case-study-markdown .cs-bridge {
   margin-top: 3rem;
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  line-height: 1.4;
+  @apply type-quote;
 }
 
 .case-study-markdown .cs-bridge b {
@@ -1082,7 +1131,7 @@
   grid-template-columns: 13rem 1fr 2rem;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.875rem;
+  @apply type-small;
 }
 
 .case-study-markdown .cs-bar-who {
@@ -1129,6 +1178,7 @@
 .case-study-markdown .cs-bar b {
   color: var(--color-foreground);
   font-family: var(--font-display);
+  font-weight: 600;
   text-align: right;
 }
 
@@ -1172,8 +1222,7 @@
   list-style: none;
   padding: 1rem 1.25rem;
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-weight: 600;
+  @apply type-h4;
 }
 
 .case-study-markdown .cs-guide summary::-webkit-details-marker {
@@ -1184,9 +1233,7 @@
   display: block;
   margin-top: 0.2rem;
   color: var(--color-muted-foreground);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 400;
+  @apply type-small;
 }
 
 /* Expand icon: one chevron (drawn from an SVG so it is exactly centred) that flips when open */
@@ -1244,21 +1291,18 @@
   font-weight: 600;
 }
 
+.case-study-markdown .cs-guide li,
+.case-study-markdown .cs-guide p:not(.cs-who) {
+  @apply type-small;
+}
+
 .case-study-markdown .cs-guide-h small {
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 400;
+  @apply type-caption;
 }
 
 .case-study-markdown .cs-guide .cs-who {
   margin-top: 0.75rem;
-  font-size: 0.75rem;
-}
-
-.case-study-markdown .cs-guide li,
-.case-study-markdown .cs-guide p:not(.cs-who) {
-  font-size: 0.875rem;
-  line-height: 1.6;
 }
 
 .case-study-markdown .cs-guide ul,
@@ -1270,8 +1314,7 @@
   display: block;
   margin-top: 0.5rem;
   color: var(--color-muted-foreground);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+  @apply type-caption;
   font-style: normal;
 }
 
@@ -1302,8 +1345,8 @@
 
 .case-study-markdown .cs-grid figcaption {
   margin-top: 0.6rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  color: var(--color-muted-foreground);
+  @apply type-caption;
 }
 
 /* AGO side nav ("On this page") */
@@ -1317,8 +1360,7 @@
   margin-left: -1px;
   border-left: 2px solid transparent;
   padding: 0.4rem 0 0.4rem 0.9rem;
-  font-size: 0.875rem;
-  line-height: 1.3;
+  @apply type-small;
   color: var(--color-muted-foreground);
   transition: color 160ms var(--ease-out-soft), border-color 160ms var(--ease-out-soft);
 }
@@ -1359,15 +1401,12 @@
   border-radius: 0.75rem;
   background: var(--color-muted);
   color: var(--color-muted-foreground);
-  font-size: 0.875rem;
+  @apply type-small;
 }
 
 .case-study-markdown .cs-shot-placeholder > div span {
   color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 
 /* Persona tabs, persona card and journey map */
@@ -1395,13 +1434,12 @@
   border-radius: 9999px;
   color: var(--color-muted-foreground);
   cursor: pointer;
-  font-size: 0.875rem;
+  @apply type-small;
   font-weight: 600;
   transition: background-color 180ms var(--ease-out-soft), color 180ms var(--ease-out-soft);
 }
 .case-study-markdown .cs-tablist label span {
-  font-size: 0.75rem;
-  font-weight: 500;
+  @apply type-caption;
 }
 .case-study-markdown .cs-tabs:has(> input:nth-of-type(1):checked) .cs-tablist label:nth-of-type(1),
 .case-study-markdown .cs-tabs:has(> input:nth-of-type(2):checked) .cs-tablist label:nth-of-type(2),
@@ -1449,8 +1487,7 @@
 }
 .case-study-markdown .cs-persona-desc {
   color: var(--color-foreground);
-  font-size: 1rem;
-  line-height: 1.6;
+  @apply type-body;
 }
 .case-study-markdown .cs-persona-cols {
   display: grid;
@@ -1465,12 +1502,10 @@
 .case-study-markdown .cs-persona-cols ul {
   margin: 0.5rem 0 0;
   padding-left: 1rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-small;
 }
 .case-study-markdown .cs-persona-cols li {
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-small;
 }
 .case-study-markdown .cs-persona-cols li + li {
   margin-top: 0.35rem;
@@ -1485,9 +1520,8 @@
   padding-left: 0.9rem;
   border-left: 2px solid var(--color-accent);
   color: var(--color-foreground);
-  font-size: 0.875rem;
+  @apply type-small;
   font-style: italic;
-  line-height: 1.55;
 }
 
 @media (max-width: 767px) {
@@ -1508,7 +1542,7 @@
 .case-study-markdown .cs-journey-hint {
   margin: 0;
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
+  @apply type-caption;
 }
 @media (min-width: 1024px) {
   .case-study-markdown .cs-journey-hint {
@@ -1533,9 +1567,7 @@
   display: grid;
   grid-template-columns: var(--jm-label) repeat(var(--jm-n, 7), minmax(6.75rem, 1fr));
   min-width: calc(var(--jm-label) + var(--jm-n, 7) * 6.75rem);
-  font-size: 0.75rem;
-  font-size: 0.75rem;
-  line-height: 1.4;
+  @apply type-caption;
 }
 .case-study-markdown .cs-jm-label {
   position: sticky;
@@ -1549,10 +1581,7 @@
   border-right: 1px solid var(--color-border);
   background: var(--color-card);
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 .case-study-markdown .cs-jm-label--feel {
   justify-content: space-between;
@@ -1560,9 +1589,7 @@
   border-top-left-radius: var(--radius-card);
 }
 .case-study-markdown .cs-jm-label--feel small {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0;
+  @apply type-caption;
   text-transform: none;
 }
 .case-study-markdown .cs-jm-label--feel small:first-of-type {
@@ -1617,10 +1644,9 @@
 .case-study-markdown .cs-jm-dot em {
   margin-top: 0.3rem;
   color: var(--color-foreground);
-  font-size: 0.75rem;
+  @apply type-caption;
   font-style: normal;
   font-weight: 600;
-  line-height: 1.2;
   text-align: center;
 }
 .case-study-markdown .cs-jm-dot--low em {
@@ -1654,9 +1680,8 @@
   margin: 0;
   padding: 0 0.35rem;
   color: var(--color-foreground);
-  font-size: 0.75rem;
+  @apply type-caption;
   font-weight: 600;
-  line-height: 1.3;
   text-align: center;
 }
 .case-study-markdown .cs-jm-line li i {
@@ -1755,29 +1780,24 @@
 }
 .case-study-markdown .cs-change-head .cs-title {
   margin-top: 0 !important;
-  font-size: 1.25rem;
+  @apply type-h3;
 }
 .case-study-markdown .cs-change-why {
   margin-top: 0.5rem !important;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  @apply type-small;
 }
 .case-study-markdown .cs-change-why span {
   margin-right: 0.5rem;
   color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 .case-study-markdown .cs-change-quote {
   margin-top: 0.75rem !important;
   border-left: 2px solid var(--color-accent);
   padding-left: 0.75rem;
   color: var(--color-foreground);
-  font-size: 0.875rem;
+  @apply type-small;
   font-style: italic;
-  line-height: 1.6;
 }
 .case-study-markdown .cs-change-quote cite {
   color: var(--color-muted-foreground);
@@ -1826,7 +1846,8 @@
 }
 .case-study-markdown .cs-change-pane .cs-tablist label {
   padding: 0.35rem 0.8rem;
-  font-size: 0.75rem;
+  @apply type-caption;
+  font-weight: 600;
 }
 .case-study-markdown .cs-change-pane .cs-shot-pair img,
 .case-study-markdown .cs-change-pane .cs-shot-pair video {
@@ -1837,8 +1858,7 @@
   margin: 0.75rem auto 0 !important;
   max-width: 24rem;
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.5;
+  @apply type-caption;
   text-align: center;
 }
 .case-study-markdown .cs-change-ph {
@@ -1854,13 +1874,11 @@
   border-radius: var(--radius);
   background: var(--color-card);
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
+  @apply type-caption;
 }
 .case-study-markdown .cs-change-ph span {
   color: var(--color-accent);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  @apply type-label;
 }
 .case-study-markdown .cs-change-arrow {
   display: grid;
@@ -1898,8 +1916,7 @@
   padding-left: 1.25rem;
 }
 .case-study-markdown .cs-change-what li {
-  font-size: 0.875rem;
-  line-height: 1.6;
+  @apply type-small;
 }
 .case-study-markdown .cs-change-what li + li {
   margin-top: 0;
@@ -1927,8 +1944,7 @@
 }
 .case-study-markdown .cs-change-update > div > p:not(.cs-who) {
   margin-top: 0.5rem;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  @apply type-small;
 }
 .case-study-markdown .cs-change-update .cs-shot-pair img,
 .case-study-markdown .cs-change-update .cs-shot-pair video {
@@ -1937,8 +1953,7 @@
 .case-study-markdown .cs-change-update .cs-shot-pair figcaption {
   margin: 0.75rem auto 0;
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.5;
+  @apply type-caption;
   text-align: center;
 }
 @media (min-width: 768px) {
@@ -2027,8 +2042,7 @@
 .case-study-markdown .cs-explorer-shot figcaption {
   margin-top: 0.75rem;
   color: var(--color-muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-caption;
 }
 .case-study-markdown .cs-explorer-shot figcaption b {
   margin-right: 0.35rem;
@@ -2074,20 +2088,16 @@
 }
 .case-study-markdown .cs-explorer-title {
   color: var(--color-foreground);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.25;
+  @apply type-h4;
 }
 .case-study-markdown .cs-explorer-desc {
   color: var(--color-muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-small;
 }
 .case-study-markdown .cs-explorer-hint {
   margin-top: 0.75rem !important;
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
+  @apply type-caption;
 }
 /* selected card + its screenshot (up to 6 problems) */
 .case-study-markdown .cs-explorer:has(> input:nth-of-type(1):checked) .cs-explorer-shot:nth-of-type(1),
@@ -2126,9 +2136,6 @@
   }
   .case-study-markdown .cs-explorer-desc {
     display: none;
-  }
-  .case-study-markdown .cs-explorer-title {
-    font-size: 0.875rem;
   }
 }
 
@@ -2186,12 +2193,12 @@
 .case-study-markdown .cs-floorplan .fp-label {
   fill: var(--color-foreground);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 0.8125rem; /* type-caption size; SVG text can't take line-height */
   font-weight: 600;
 }
 .case-study-markdown .cs-floorplan .fp-small {
   fill: var(--color-muted-foreground);
-  font-size: 12px;
+  font-size: 0.75rem; /* type-label size */
   font-weight: 400;
 }
 .case-study-markdown .cs-floorplan .fp-accent {
@@ -2216,7 +2223,7 @@
   gap: 0.5rem 1.25rem;
   margin-top: 0.75rem;
   color: var(--color-muted-foreground);
-  font-size: 0.75rem;
+  @apply type-caption;
 }
 .case-study-markdown .cs-floorplan-legend span {
   display: inline-flex;
@@ -2240,8 +2247,7 @@
 .case-study-markdown .cs-floorplan figcaption {
   margin-top: 0.5rem;
   color: var(--color-muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  @apply type-caption;
 }
 .case-study-markdown .cs-grid--2.cs-grid--portrait {
   max-width: 36rem;

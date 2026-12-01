@@ -17,6 +17,9 @@ Tailwind v4 (tokens in `src/styles.css`), Vite. No other router, no CSS-in-JS.
 ## Hard rules
 1. **No hardcoded colors.** Use semantic tokens (`bg-background`, `text-accent`).
    Never `text-white`, `bg-black`, `bg-[#...]`.
+1b. **Text uses the named text styles** (`type-display`, `type-h2` … `type-label`,
+   see `docs/design-system.md`). Never `text-sm`, `text-[13px]`, `leading-*` or
+   `tracking-*` for text.
 2. **Content lives in JSON.** Never hardcode copy, links, or case study text in a
    component. Add it to `src/content/*.json` and read it through `src/lib/content.ts`.
 3. **Routes:** one file per page under `src/routes/`. The string in

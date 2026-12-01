@@ -10,7 +10,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border/60 bg-white py-12">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <p className="font-display text-base font-semibold tracking-tight text-foreground">
+        <p className="type-h4 text-foreground">
           {site.name}
         </p>
         <ul className="flex items-center gap-3">

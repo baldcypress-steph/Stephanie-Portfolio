@@ -85,12 +85,12 @@ function About() {
         <div className="pointer-events-none absolute bottom-[10%] right-[-5%] -z-10 h-[30%] w-[30%] rounded-full bg-blue-50/50 blur-[140px]" />
 
         <div className="w-full">
-          <h1 className="font-display text-4xl font-bold leading-[0.95] tracking-tight text-foreground sm:text-5xl">
+          <h1 className="type-display text-foreground">
             About me
           </h1>
           <div className="mt-8 space-y-5">
             {about.paragraphs.map((p, i) => (
-              <p key={i} className="text-base leading-relaxed text-muted-foreground">
+              <p key={i} className="type-body text-muted-foreground">
                 {renderAboutParagraph(p)}
               </p>
             ))}
@@ -198,7 +198,7 @@ function About() {
         </div>
 
         <section className="mt-20 border-t border-border/60 pt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+          <h2 className="type-h2 text-foreground">
             Experience
           </h2>
           <Accordion type="single" collapsible className="mt-6">
@@ -206,14 +206,14 @@ function About() {
               <AccordionItem key={`${e.company}-${e.period}`} value={`${e.company}-${e.period}`}>
                 <AccordionTrigger className="text-left">
                   <span className="grid gap-1 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-baseline sm:gap-8">
-                    <span className="text-sm text-muted-foreground">{e.period}</span>
-                    <span className="font-display text-lg font-semibold tracking-tight text-foreground">
+                    <span className="type-small text-muted-foreground">{e.period}</span>
+                    <span className="type-h4 text-foreground">
                       {e.role} · {e.company}
                     </span>
                   </span>
                 </AccordionTrigger>
                 <AccordionContent>
-                  <p className="text-sm leading-relaxed text-muted-foreground sm:pl-[12rem]">
+                  <p className="type-small text-muted-foreground sm:pl-[12rem]">
                     {e.summary}
                   </p>
                 </AccordionContent>
@@ -223,20 +223,20 @@ function About() {
         </section>
 
         <section className="mt-20 border-t border-border/60 pt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+          <h2 className="type-h2 text-foreground">
             Skills & tools
           </h2>
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {about.skills.map((group) => (
               <div key={group.group}>
-                <h3 className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <h3 className="type-label text-muted-foreground">
                   {group.group}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-border/60 bg-white/80 px-3 py-1 text-sm text-foreground shadow-sm backdrop-blur-sm"
+                      className="rounded-full border border-border/60 bg-white/80 px-3 py-1 type-small text-foreground shadow-sm backdrop-blur-sm"
                     >
                       {item}
                     </li>
@@ -250,10 +250,10 @@ function About() {
         <section className="relative mt-20 overflow-hidden rounded-2xl border border-white/60 bg-gradient-to-br from-card to-secondary/50 p-8 sm:p-12 shadow-card" style={{ backdropFilter: "blur(24px) saturate(140%)" }}>
           <div className="pointer-events-none absolute right-[-10%] top-[-20%] h-[60%] w-[60%] rounded-full bg-blue-50/40 blur-[100px]" />
           <div className="relative">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="type-h2 text-foreground">
               Want to know more?
             </h2>
-            <p className="mt-3 max-w-[50ch] text-base leading-relaxed text-muted-foreground">
+            <p className="mt-3 max-w-[50ch] type-body text-muted-foreground">
               Happy to share my full resume or talk through any of the work above.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -276,12 +276,12 @@ function About() {
         </section>
 
         <section className="mt-20 border-t border-border/60 pt-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
+          <h2 className="type-h2 text-foreground">
             Currently
           </h2>
           <ul className="mt-6 space-y-2">
             {about.currently.map((c) => (
-              <li key={c} className="text-base text-muted-foreground">
+              <li key={c} className="type-body text-muted-foreground">
                 {c}
               </li>
             ))}

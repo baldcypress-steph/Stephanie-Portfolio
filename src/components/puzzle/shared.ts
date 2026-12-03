@@ -29,3 +29,26 @@ export const canPlayIntro = () =>
   typeof window !== "undefined" &&
   window.matchMedia(DESKTOP_QUERY).matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Handoff from the intro to the piece beside "problem solver".
+ * In the burst, the piece the visitor placed is thrown out of the top of the screen; once the site has
+ * appeared, it drops back in beside the headline. "seat" puts it straight in place (no intro, or Skip intro).
+ */
+export type PieceHandoff = { rot: [number, number, number]; dir: number };
+export type IntroSignal =
+  | { kind: "pending" }
+  | { kind: "drop"; handoff: PieceHandoff | null; at: number }
+  | { kind: "seat" };
+
+let signal: IntroSignal = { kind: "pending" };
+const listeners = new Set<(s: IntroSignal) => void>();
+export function sendIntroSignal(s: IntroSignal) {
+  signal = s;
+  for (const f of listeners) f(s);
+}
+export function onIntroSignal(f: (s: IntroSignal) => void) {
+  listeners.add(f);
+  f(signal);
+  return () => { listeners.delete(f); };
+}

@@ -6,6 +6,7 @@ import { TextLink } from "@/components/TextLink";
 import { Button } from "@/components/ui/button";
 import { site, featuredCaseStudies } from "@/lib/content";
 import { PuzzleIntro } from "@/components/puzzle/PuzzleIntro";
+import { HeadlinePiece } from "@/components/puzzle/HeadlinePiece";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,6 +31,22 @@ function HeroBackground() {
   );
 }
 
+/** The headline, with the puzzle piece ending the line after "problem solver" (the words themselves are unchanged). */
+function Tagline({ text }: { text: string }) {
+  const mark = "problem solver";
+  const at = text.indexOf(mark);
+  if (at < 0) return <>{text}</>;
+  const end = at + mark.length;
+  return (
+    <>
+      {text.slice(0, end)}
+      <HeadlinePiece />
+      {"\n"}
+      {text.slice(end).trimStart()}
+    </>
+  );
+}
+
 function Home() {
   return (
     <div className="min-h-screen bg-background">
@@ -47,7 +64,7 @@ function Home() {
               </p>
             )}
             <h1 className="max-w-4xl whitespace-pre-line type-display text-foreground">
-              {site.tagline}
+              <Tagline text={site.tagline} />
             </h1>
             <p className="mt-6 max-w-[55ch] type-lead text-muted-foreground">
               {site.role} based in {site.location}.

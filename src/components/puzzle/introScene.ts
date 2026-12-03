@@ -2,13 +2,16 @@
  * The homepage intro, as approved in the lab:
  * idle (breathing, soft press under the cursor, lean towards the cursor, drifting light, floating piece that reacts to hover)
  * → click the floating piece → magnet snap → ripple → erratic burst (slow motion) → pieces fall off the screen.
+ * In the burst a few pieces are thrown high (never past the top), and the placed piece is thrown out of the top
+ * of the screen; it drops back in beside "problem solver" once the site appears (HeadlinePiece).
  */
 import {
   DirectionalLight, Group, MathUtils, Mesh, PerspectiveCamera, Plane, Raycaster,
-  Scene, Vector2, Vector3, WebGLRenderer, ACESFilmicToneMapping, Euler,
+  Scene, Vector2, Vector3, WebGLRenderer, ACESFilmicToneMapping, Euler, Quaternion,
 } from "three";
 import { COLS, MISSING, ROWS, type PieceBuffers } from "./geometry";
 import { pearlMaterial, studioEnvironment, toGeometry } from "./materials";
+import type { PieceHandoff } from "./shared";
 
 const D = 10; // camera distance
 const SPACE = 0.18; // white space around the puzzle (share of the screen on each side)
@@ -24,7 +27,15 @@ type Piece = Mesh & {
   };
 };
 
-export type IntroCallbacks = { onPlaced?: () => void; onBurst?: () => void; onDone?: () => void };
+export type IntroCallbacks = {
+  onPlaced?: () => void;
+  onBurst?: () => void;
+  onDone?: () => void;
+  /** Where the placed piece will end up (the slot beside "problem solver"), so it is thrown out towards it. */
+  target?: () => DOMRect | null;
+  /** The placed piece has left through the top of the screen. */
+  onFlungOut?: (h: PieceHandoff) => void;
+};
 
 export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], cb: IntroCallbacks) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -103,8 +114,73 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
   const smooth = (e0: number, e1: number, x: number) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
   const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
+  let spareOut = true, dir = -1;
+  const q = new Quaternion(), eul = new Euler();
+
+  /** Simulates a piece's flight (same physics as the burst) and returns the highest point its centre reaches on screen (1 = top edge). */
+  function peakOf(m: Piece, vel: Vector3, stopAt = Infinity) {
+    const u = m.userData, p = m.position.clone(), v = vel.clone(), h = 1 / 60;
+    let best = -9;
+    for (let i = 0; i < 900; i++) {
+      v.y += G * u.g! * h;
+      v.multiplyScalar(Math.exp(-h * u.drag!));
+      p.addScaledVector(v, h);
+      best = Math.max(best, wall.localToWorld(p.clone()).project(cam).y);
+      if (best > stopAt || v.y < 0) break;
+    }
+    return best;
+  }
+
+  // a handful of pieces are thrown high, peaking near the top of the screen but never past it, so the one that
+  // does fly out (the placed piece) is simply the one thrown hardest. Their timing, tumbling, drag and gravity are unchanged.
+  function throwSomeHigh() {
+    const pool = tiles.slice().sort(() => Math.random() - 0.5).slice(0, 7);
+    for (const m of pool) {
+      const u = m.userData, ang = Math.PI / 2 + rand(-0.55, 0.55), target = rand(0.66, 0.86);
+      const vel = (sp: number) => new Vector3(Math.cos(ang) * sp, Math.sin(ang) * sp, u.vel!.z);
+      let lo = 1, hi = 80;
+      for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; if (peakOf(m, vel(mid)) < target) lo = mid; else hi = mid; }
+      u.vel = vel(lo);
+    }
+  }
+
+  // the placed piece flies like any other burst piece, just thrown upwards (leaning towards the headline) hard enough to clear the top
+  function flingSpare() {
+    const i = tiles.indexOf(spare);
+    if (i >= 0) tiles.splice(i, 1);
+    const slot = cb.target?.();
+    spare.getWorldPosition(wp).project(cam);
+    const sx = ((wp.x + 1) / 2) * window.innerWidth;
+    dir = slot ? (slot.left + slot.width / 2 < sx ? -1 : 1) : -1;
+    const u = spare.userData;
+    u.g = rand(0.8, 1.1); u.drag = rand(0.2, 0.5); u.wob = rand(2, 5); u.wobA = rand(1, 3);
+    u.w = new Vector3(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize().multiplyScalar(rand(5, 9));
+    u.launch = rand(0, 0.14); u.flying = false;
+    const ang = Math.PI / 2 - dir * rand(0.22, 0.4), vz = rand(2.5, 4);
+    const vel = (sp: number) => new Vector3(Math.cos(ang) * sp, Math.sin(ang) * sp, vz);
+    let sp = 2;
+    while (peakOf(spare, vel(sp), 1.25) <= 1.25 && sp < 120) sp += 0.4;
+    u.vel = vel(sp * 1.12); // a little to spare, so it doesn't stall at the edge
+    spareOut = false;
+  }
+
+  function fly(m: Piece, te: number, bdt: number) {
+    const u = m.userData;
+    if (te < u.launch!) return false;
+    if (!u.flying) { u.flying = true; m.scale.z = 1; }
+    u.vel!.y += G * u.g! * bdt;
+    u.vel!.multiplyScalar(Math.exp(-bdt * u.drag!));
+    m.position.addScaledVector(u.vel!, bdt);
+    const fl = Math.sin((te - u.launch!) * u.wob!) * u.wobA!;
+    m.rotation.x += (u.w!.x + fl) * bdt;
+    m.rotation.y += (u.w!.y - fl * 0.6) * bdt;
+    m.rotation.z += u.w!.z * bdt;
+    return true;
+  }
+
   function startBurst(now: number) {
     phase = "burst"; t0 = now;
+    flingSpare();
     for (const m of tiles) {
       const u = m.userData;
       const off = new Vector2(m.position.x - home.x, m.position.y - home.y), d = off.length();
@@ -117,6 +193,7 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
       u.wob = rand(2, 7); u.wobA = rand(1, 4); u.g = rand(0.8, 1.3); u.drag = rand(0.2, 0.7);
       u.p0 = m.position.clone(); u.flying = false;
     }
+    throwSomeHigh();
     cb.onBurst?.();
   }
 
@@ -135,16 +212,7 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
       const te = (now - t0) * BURST_SPEED, bdt = dt * BURST_SPEED;
       let gone = 0;
       for (const m of tiles) {
-        const u = m.userData;
-        if (te < u.launch!) continue;
-        if (!u.flying) { u.flying = true; m.scale.z = 1; }
-        u.vel!.y += G * u.g! * bdt;
-        u.vel!.multiplyScalar(Math.exp(-bdt * u.drag!));
-        m.position.addScaledVector(u.vel!, bdt);
-        const fl = Math.sin((te - u.launch!) * u.wob!) * u.wobA!;
-        m.rotation.x += (u.w!.x + fl) * bdt;
-        m.rotation.y += (u.w!.y - fl * 0.6) * bdt;
-        m.rotation.z += u.w!.z * bdt;
+        if (!fly(m, te, bdt)) continue;
         // a piece counts as gone only once all of it is below the bottom edge of the screen (or behind the camera)
         m.getWorldPosition(wp);
         const depth = cam.position.z - wp.z;
@@ -152,7 +220,16 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
         wp.project(cam);
         if (depth <= 0.1 || wp.y + r < -1) gone++;
       }
-      if (gone === tiles.length) { phase = "done"; cb.onDone?.(); }
+      if (!spareOut && fly(spare, te, bdt)) {
+        spare.getWorldPosition(wp).project(cam);
+        if (wp.y > 1.25) { // it has left through the top of the screen
+          spareOut = true;
+          spare.visible = false;
+          eul.setFromQuaternion(spare.getWorldQuaternion(q));
+          cb.onFlungOut?.({ rot: [eul.x, eul.y, eul.z], dir });
+        }
+      }
+      if (gone === tiles.length && spareOut) { phase = "done"; cb.onDone?.(); }
       renderer.render(scene, cam);
       return;
     }

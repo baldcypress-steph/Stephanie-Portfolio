@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { canPlayIntro, loadPieces } from "./shared";
+import { canPlayIntro, loadPieces, sendIntroSignal, type PieceHandoff } from "./shared";
 
 /**
  * Full-screen puzzle intro on the homepage (desktop with a mouse only; skipped for reduced motion).
@@ -18,6 +18,8 @@ export function PuzzleIntro() {
 
   useEffect(() => {
     if (!canPlayIntro()) { setStage("gone"); return; }
+    sendIntroSignal({ kind: "pending" });
+    let handoff: PieceHandoff | null = null;
     const root = document.documentElement;
     const prevOverflow = root.style.overflow;
     root.style.overflow = "hidden";
@@ -29,16 +31,19 @@ export function PuzzleIntro() {
         if (cancelled || !canvasRef.current) return;
         const intro = createIntro(canvasRef.current, pieces, {
           onBurst: () => setStage("falling"),
+          target: () => document.querySelector("[data-puzzle-slot]")?.getBoundingClientRect() ?? null,
+          onFlungOut: (h) => { handoff = h; },
           onDone: () => {
             root.style.overflow = prevOverflow;
             setStage("revealing");
+            sendIntroSignal({ kind: "drop", handoff, at: performance.now() }); // the placed piece drops in beside the headline
             window.setTimeout(() => setStage("gone"), REVEAL_MS);
           },
         });
         disposeRef.current = intro.dispose;
         setStage("ready");
       })
-      .catch(() => setStage("gone")); // if anything fails, just show the site
+      .catch(() => { sendIntroSignal({ kind: "seat" }); setStage("gone"); }); // if anything fails, just show the site
 
     return () => {
       cancelled = true;
@@ -83,7 +88,7 @@ export function PuzzleIntro() {
         <button
           type="button"
           className="btn-secondary type-small absolute right-5 top-5"
-          onClick={() => setStage("gone")}
+          onClick={() => { sendIntroSignal({ kind: "seat" }); setStage("gone"); }}
         >
           Skip intro
         </button>

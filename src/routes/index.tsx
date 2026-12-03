@@ -5,6 +5,7 @@ import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { TextLink } from "@/components/TextLink";
 import { Button } from "@/components/ui/button";
 import { site, featuredCaseStudies } from "@/lib/content";
+import { PuzzleIntro } from "@/components/puzzle/PuzzleIntro";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,6 +33,7 @@ function HeroBackground() {
 function Home() {
   return (
     <div className="min-h-screen bg-background">
+      <PuzzleIntro />
       <SiteHeader />
 
       <main>

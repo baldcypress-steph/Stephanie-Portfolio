@@ -376,6 +376,21 @@
   }
 }
 
+/* --- Puzzle intro (homepage) ---
+   Desktop with a mouse only for now. Hidden before any script runs, so
+   phones and tablets never see a flash of the intro. Must match DESKTOP_QUERY
+   in src/components/puzzle/shared.ts. The intro also skips reduced motion. */
+@media not ((min-width: 768px) and (hover: hover) and (pointer: fine)) {
+  .puzzle-intro {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .puzzle-intro {
+    display: none;
+  }
+}
+
 /* --- 5. Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
   *,

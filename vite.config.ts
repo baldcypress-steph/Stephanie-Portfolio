@@ -41,6 +41,8 @@ export default defineConfig(({ isSsrBuild }) => ({
                 { test: /node_modules\/@radix-ui\//, name: "radix" },
                 { test: /node_modules\/lucide-react\//, name: "icons" },
                 { test: /node_modules\/marked\//, name: "markdown" },
+                // 3D for the homepage puzzle intro: loaded only when the intro plays
+                { test: /node_modules\/three\//, name: "three" },
                 { test: /node_modules\//, name: "vendor" },
               ],
             },

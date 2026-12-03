@@ -10,9 +10,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: `${site.name} — ${site.role}` },
-      { name: "description", content: site.tagline },
+      { name: "description", content: site.tagline.replace("\n", " ") },
       { property: "og:title", content: `${site.name} — ${site.role}` },
-      { property: "og:description", content: site.tagline },
+      { property: "og:description", content: site.tagline.replace("\n", " ") },
     ],
   }),
   component: Home,
@@ -44,7 +44,7 @@ function Home() {
                 {site.availability}
               </p>
             )}
-            <h1 className="max-w-4xl type-display text-foreground">
+            <h1 className="max-w-4xl whitespace-pre-line type-display text-foreground">
               {site.tagline}
             </h1>
             <p className="mt-6 max-w-[55ch] type-lead text-muted-foreground">

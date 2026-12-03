@@ -76,8 +76,9 @@ export function PuzzleIntro() {
         style={{ opacity: revealing ? 0 : 1, transitionDuration: `${REVEAL_MS}ms` }}
         aria-hidden="true"
       >
-        <div className="absolute left-[-6%] top-[-12%] h-[520px] w-[520px] rounded-full pastel-glow-blue" />
-        <div className="absolute bottom-[-16%] right-[-6%] h-[560px] w-[560px] rounded-full pastel-glow-purple" />
+        {/* kept very faint so the backdrop reads as near-white on any screen size */}
+        <div className="absolute left-[-10%] top-[-20%] h-[60vw] w-[60vw] rounded-full pastel-glow-blue opacity-30" />
+        <div className="absolute bottom-[-25%] right-[-10%] h-[60vw] w-[60vw] rounded-full pastel-glow-purple opacity-25" />
       </div>
       <canvas
         ref={canvasRef}

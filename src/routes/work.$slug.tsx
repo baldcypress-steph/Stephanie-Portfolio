@@ -140,7 +140,7 @@ function CaseStudyPage() {
               <ol className="mt-6 space-y-4">
                 {study.goals.map((g, i) => (
                   <li key={g} className="flex gap-4">
-                    <span className="font-display text-sm font-semibold text-accent">
+                    <span className="font-display text-sm font-normal text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="type-body text-muted-foreground">{g}</span>
@@ -261,7 +261,7 @@ function CaseStudyPage() {
               <dl className="mt-6 grid gap-6 sm:grid-cols-3">
                 {study.results.map((r) => (
                   <div key={r.label}>
-                    <dt className="font-display text-3xl font-semibold text-accent">{r.metric}</dt>
+                    <dt className="font-display text-3xl font-normal text-accent">{r.metric}</dt>
                     <dd className="mt-1 type-small text-muted-foreground">{r.label}</dd>
                   </div>
                 ))}

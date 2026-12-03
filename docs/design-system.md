@@ -23,8 +23,8 @@ Hex and RGBA CSS variables in `:root`, exposed to Tailwind via `@theme inline`. 
 
 ### Fonts
 
-- **Syne** (display): headings, quotes, numbers. Loaded at weights 400–700.
-- **DM Sans** (text): body, UI, captions, labels. Loaded at weights 400–700, roman and italic.
+- **Unbounded** (display): headings, quotes, numbers. Loaded at weights 300–700.
+- **DM Sans** (text): body, UI, captions, labels. Loaded at weights 300–700, roman and italic.
 
 Both load from Google Fonts in `src/routes/__root.tsx`. Every weight used on the site is loaded, so the browser never fakes bold.
 
@@ -38,12 +38,12 @@ These ten styles are the only text styles on the site. Each one is a utility in 
 
 | Style | Font | Size | Weight | Line-height | Tracking | Use |
 | --- | --- | --- | --- | --- | --- | --- |
-| `type-display` | Syne | 36 → 60 (sm) → 72px (lg) | 700 | 0.95 | -0.025em | The one page title per page (`h1`): home hero, About, case study titles, 404 |
-| `type-h2` | Syne | 24 → 30px (md) | 600 | 1.15 | -0.025em | Section headings |
-| `type-h3` | Syne | 20px | 600 | 1.25 | -0.02em | Sub-sections, featured card titles, snapshot headlines, before/after titles |
-| `type-h4` | Syne | 16px | 600 | 1.3 | -0.01em | Titles inside small cards and lists, table headers, footer name |
+| `type-display` | Unbounded | 36 → 60 (sm) → 72px (lg) | 400 | 0.95 | -0.025em | The one page title per page (`h1`): home hero, About, case study titles, 404 |
+| `type-h2` | Unbounded | 24 → 30px (md) | 400 | 1.15 | -0.025em | Section headings |
+| `type-h3` | Unbounded | 20px | 400 | 1.25 | -0.02em | Sub-sections, featured card titles, snapshot headlines, before/after titles |
+| `type-h4` | Unbounded | 16px | 400 | 1.3 | -0.01em | Titles inside small cards and lists, table headers, footer name |
 | `type-lead` | DM Sans | 18 → 20px (sm) | 400 | 1.6 | 0 | Hero subtitles and intro paragraphs |
-| `type-quote` | Syne | 20px | 500 | 1.45 | -0.01em | Pull quotes, testimonials, bridge sentences between sections |
+| `type-quote` | Unbounded | 20px | 300 | 1.45 | -0.01em | Pull quotes, testimonials, bridge sentences between sections |
 | `type-body` | DM Sans | 16px | 400 | 1.7 | 0 | Paragraphs and lists |
 | `type-small` | DM Sans | 14px | 400 | 1.55 | 0 | UI text (nav, buttons, links, tabs), card descriptions, tables, dense card text |
 | `type-caption` | DM Sans | 13px | 400 | 1.5 | 0 | Figure captions, attributions, hints, legends, journey map cells, tooltips |
@@ -56,8 +56,8 @@ Breakpoints: `sm` 640px, `md` 768px, `lg` 1024px.
 1. **No one-off sizes.** Don't use `text-sm`, `text-[13px]`, `leading-*`, `tracking-*` or a raw `font-size` for text. Pick a style. If none fits, add a style here and in the CSS, rather than a one-off.
 2. **Weight is the only tweak.** `font-semibold` can go on `type-small` or `type-body` for interactive text (nav, buttons, text links) and emphasis. Italic is allowed for quoted speech. Don't change size, line-height or tracking on a style.
 3. **Labels look the same everywhere.** Uppercase labels are always `type-label`. They're muted by default, or accent for section eyebrows and "Key takeaway" / "Why" / "After".
-4. **Numbers.** Numerals use Syne 600 in accent (or foreground in bar charts), at the size of what they sit next to. The exceptions are the part numbers in multi-part case studies (48 → 60px at md) and result metrics (30px).
-5. **Wordmark.** The header logo is Syne 700, 16 → 20px (sm). It's a logo, not a text style.
+4. **Numbers.** Numerals use Unbounded 400 in accent (or foreground in bar charts), at the size of what they sit next to. The exceptions are the part numbers in multi-part case studies (48 → 60px at md) and result metrics (30px).
+5. **Wordmark.** The header logo is Unbounded 400, 16 → 20px (sm). It's a logo, not a text style.
 6. **SVG diagrams** (floor plan) use the caption and label sizes as `font-size` only, since SVG text has no line-height.
 7. **Reading width.** Cap long-form text at `max-w-[65ch]`.
 

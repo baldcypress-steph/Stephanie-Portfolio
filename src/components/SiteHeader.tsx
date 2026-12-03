@@ -28,7 +28,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-white/40 bg-white/60 backdrop-blur-2xl">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-1 px-3 py-3 sm:gap-4 sm:px-8 sm:py-4">
         <Link to="/" className="shrink-0 interactive hover:opacity-80">
-          <span className="block whitespace-nowrap font-display text-base font-bold tracking-tight text-foreground sm:text-xl">
+          <span className="block whitespace-nowrap font-display text-base font-normal tracking-tight text-foreground sm:text-xl">
             <span className="hidden sm:inline">{site.name}</span>
             <span className="inline sm:hidden">SC</span>
             <span className="text-muted-foreground/50">.</span>

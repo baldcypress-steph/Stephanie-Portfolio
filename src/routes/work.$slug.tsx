@@ -509,16 +509,6 @@ function RecalculatingDiaryStudyPage({ study }: { study: CaseStudy }) {
           </div>
         </header>
 
-        <div className="mx-auto mt-10 w-full max-w-6xl px-5 sm:mt-14 sm:px-8">
-          <img
-            src={getCoverImage(study.cover)}
-            alt={`Cover artwork for ${study.title}`}
-            width={1200}
-            height={900}
-            className="case-study-cover aspect-[16/9] w-full rounded-2xl border border-white/60 object-cover shadow-card"
-          />
-        </div>
-
         <div className="mx-auto w-full max-w-4xl xl:grid xl:max-w-[76rem] xl:grid-cols-[12rem_minmax(0,56rem)] xl:gap-10 xl:px-8">
           <CaseStudySideNav sections={diarySections} />
           <article

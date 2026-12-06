@@ -2,7 +2,7 @@
  * The puzzle piece that sits at the end of "problem solver" in the homepage headline.
  * After the intro it drops in from above (it was thrown out of the top of the screen in the burst):
  * it falls still turning, lands on one edge and rocks flat. Once seated it has the intro's idle life, quieter:
- * gentle breathing, a lean towards the cursor and slowly drifting light.
+ * gentle breathing, its face turning to follow the cursor and slowly drifting light.
  *
  * The canvas is larger than the slot (it reaches up to the top of the hero) so the piece can fall into view.
  * The camera renders just that part of a full-screen view, so the piece looks exactly as it did in the intro.
@@ -20,6 +20,8 @@ const BURST_SPEED = 0.6; // the drop plays in the same slow motion as the burst
 const DROP_DELAY = 0.55; // seconds after the site starts to appear
 const REST = [0.06, -0.18, 0.1] as const; // how it sits: turned a touch so the knobs and rim catch the light
 const SIZE = 1.2; // piece size relative to the slot height
+const AIM_DEPTH = 420; // px: how far in front of the screen the piece "looks" from; smaller = sharper turn
+const AIM_MAX = 0.75; // radians: the most it turns towards the cursor
 
 export function createHeadlinePiece(canvas: HTMLCanvasElement, slot: HTMLElement, pieces: PieceBuffers[], still: boolean) {
   // the same piece the visitor clicks in during the intro
@@ -70,9 +72,11 @@ export function createHeadlinePiece(canvas: HTMLCanvasElement, slot: HTMLElement
   const toWorld = (x: number, y: number) =>
     new Vector3((x - window.innerWidth / 2) * pxw(), (window.innerHeight / 2 - y) * pxw(), 0);
 
-  let mx = 0, my = 0, lx = 0, ly = 0, inside = false;
+  // cursor position in px (aim) and as -1..1 across the screen (light)
+  let px = 0, py = 0, mx = 0, my = 0, lx = 0, ly = 0, ax = 0, ay = 0, inside = false;
   const onMove = (e: PointerEvent) => {
-    mx = (e.clientX / window.innerWidth) * 2 - 1; my = -(e.clientY / window.innerHeight) * 2 + 1; inside = true;
+    px = e.clientX; py = e.clientY;
+    mx = (px / window.innerWidth) * 2 - 1; my = -(py / window.innerHeight) * 2 + 1; inside = true;
   };
   const onLeave = () => { inside = false; };
   window.addEventListener("pointermove", onMove);
@@ -135,8 +139,14 @@ export function createHeadlinePiece(canvas: HTMLCanvasElement, slot: HTMLElement
     if (!still) {
       const life = clamp01(arrived * 1.5), e = 1 - Math.exp(-dt * 3);
       lx += ((inside ? mx : 0) - lx) * e; ly += ((inside ? my : 0) - ly) * e;
-      rx += -ly * 0.35 * life;
-      ry += lx * 0.45 * life;
+      // turn the face towards the cursor: the angle from the piece's centre to the pointer
+      const dx = inside ? px - (s.left + s.width / 2) : 0, dy = inside ? py - (s.top + s.height / 2) : 0;
+      const tx = Math.max(-AIM_MAX, Math.min(AIM_MAX, Math.atan2(dx, AIM_DEPTH)));
+      const ty = Math.max(-AIM_MAX, Math.min(AIM_MAX, Math.atan2(dy, AIM_DEPTH)));
+      const ea = 1 - Math.exp(-dt * 6);
+      ax += (tx - ax) * ea; ay += (ty - ay) * ea;
+      rx += ay * life;
+      ry += ax * life;
       scene.environmentRotation.y = wander(now * 1.8, 0) * 1.4 + lx * 0.9;
       scene.environmentRotation.x = wander(now * 1.8, 1.7) * 0.4 - ly * 0.4;
       soft.position.set(wander(now, 3.1) * 6, wander(now, 5.3) * 5, 3);

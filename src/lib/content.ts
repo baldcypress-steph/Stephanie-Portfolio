@@ -25,7 +25,6 @@ export const landscape3 = "/landscape3.JPG";
 export const landscape4 = "/landscape4.JPG";
 
 export type Social = { label: string; href: string };
-export type Capability = { title: string; body: string };
 export type Experience = { role: string; company: string; period: string; summary: string };
 export type SkillGroup = { group: string; items: string[] };
 
@@ -37,7 +36,6 @@ export type Site = {
   email: string;
   location: string;
   socials: Social[];
-  capabilities: Capability[];
   about: {
     portraitAlt: string;
     paragraphs: string[];
@@ -88,10 +86,11 @@ export type CaseStudy = {
 };
 
 export const site = siteJson as Site;
-export const caseStudies = [
-  ...caseStudiesJson.filter((study) => study.slug !== "Art Gallery of Ontario"),
-  agoCaseStudyJson,
-] as CaseStudy[];
+// Cards appear in the order of case-studies.json. AGO's full content lives in its own file,
+// so it takes the place of its entry there.
+export const caseStudies = caseStudiesJson.map((study) =>
+  study.slug === "Art Gallery of Ontario" ? agoCaseStudyJson : study,
+) as CaseStudy[];
 
 export const featuredCaseStudies = caseStudies.filter((c) => c.featured);
 

@@ -14,7 +14,6 @@ All content lives in `src/content/` as typed JSON. Types are declared in
   "email": "string",
   "location": "string",
   "socials": [{ "label": "string", "href": "string" }],
-  "capabilities": [{ "title": "string", "body": "string" }],
   "about": {
     "portraitAlt": "string",
     "paragraphs": ["string"],

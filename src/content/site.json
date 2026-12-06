@@ -1,7 +1,7 @@
 {
   "name": "Stephanie Clark",
   "role": "UX Researcher & Designer",
-  "tagline": "Hi, I'm Stephanie,\na thoughtful, curious problem solver focused on finding imaginative solutions.",
+  "tagline": "Hi, I'm Stephanie,\na thoughtful, curious problem solver",
   "availability": "",
   "email": "stephanie.design.research@gmail.com",
   "location": "Toronto, Canada",
@@ -9,16 +9,7 @@
     { "label": "LinkedIn", "href": "https://www.linkedin.com/in/stephanie-c-toronto-" },
     { "label": "Email", "href": "stephanie.design.research@gmail.com" }
   ],
-  "capabilities": [
-    {
-      "title": "Cross-Sector Perspective",
-      "body": "My work beyond UX has taken me through government, non-profit and community spaces, where I've worked at the intersection of people, policy and service delivery. These experiences have shaped my ability to navigate complexity, consider multiple viewpoints and understand the systems that influence human experience."
-    },
-    {
-      "title": "Intellectual Curiosity and Range",
-      "body": "My perspective is shaped as much by what I pursue outside of design as within it. Through literature, the natural world, and a lifelong commitment to learning, I’ve developed a broad frame of reference that helps me question assumptions, refame problems, and approach challenges with curiosity and depth."
-    }
-  ],
+  
   "about": {
     "portraitAlt": "Portrait of Stephanie Clark",
     "paragraphs": [

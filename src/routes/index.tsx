@@ -73,19 +73,6 @@ function Home() {
           </div>
         </section>
 
-        <section className="border-y border-border/60 bg-white/40 py-12 backdrop-blur-md">
-          <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 sm:grid-cols-2 sm:px-8">
-            {site.capabilities.map((c) => (
-              <div key={c.title}>
-                <h2 className="type-h4 text-foreground">
-                  {c.title}
-                </h2>
-                <p className="mt-2 type-small text-muted-foreground">{c.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <section
           id="selected-work"
           className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24"

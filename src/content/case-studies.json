@@ -1,151 +1,5 @@
 [
   {
-    "slug": "InterSlice Agency",
-    "title": "Kwavoo: Crafting a better bartending experience",
-    "subtitle": "Created a brand identity and creative strategy which I used to develop a scalable design system and component library for Kwavoo, a forthcoming bartending app",
-    "year": "2026",
-    "role": "UI / UX Designer",
-    "timeline": "4 months",
-    "team": "1 Designer, 1 Project Manager",
-    "tools": ["Figma", "Cursor"],
-    "featured": true,
-    "comingSoon": true,
-    "cover": "case-1",
-    "overview": "Northwind's reporting tool was powerful and unloved. We rebuilt it around the three questions users actually asked, and cut time-to-first-insight from minutes to seconds.",
-    "context": "Northwind sells an operations platform to mid-market logistics companies. Reporting is the surface executives see, so it sells the product — but it was built as an internal query tool and never revisited. When I joined, reporting had the lowest satisfaction score of any surface and the highest support volume.",
-    "problem": "Users could build any report they wanted — which meant most built none. Support tickets were dominated by \"how do I see X?\", and 70% of sessions ended on the empty builder screen.",
-    "problemPoints": [
-      "70% of reporting sessions ended without a report being created",
-      "Median time to first insight was 4 minutes 20 seconds",
-      "Reporting generated 31% of all support tickets while being 9% of usage",
-      "Three separate export paths produced three differently formatted CSVs"
-    ],
-    "goals": [
-      "Get a useful answer on screen within ten seconds of opening reporting",
-      "Cut reporting support volume without removing power-user capability",
-      "Ship incrementally, with no migration cliff for existing saved reports"
-    ],
-    "research": {
-      "summary": "Twelve moderated sessions with existing customers, a 400-response in-product survey, and three weeks of session-replay review. We coded everything in Dovetail and shared a two-page findings memo — not a fifty-slide deck.",
-      "findings": [
-        {
-          "title": "Nobody wants a blank canvas",
-          "body": "Every participant hesitated at the empty builder. Nine of twelve asked some version of \"can you just show me the normal one?\" — they wanted a starting answer they could adjust, not a construction kit."
-        },
-        {
-          "title": "Five questions cover most of the work",
-          "body": "Across 2,400 saved reports, 81% were minor variations on five queries: on-time rate, cost per lane, exception volume, carrier scorecard and weekly throughput."
-        },
-        {
-          "title": "Trust breaks at the edges",
-          "body": "When numbers disagreed with a user's own spreadsheet — usually a timezone or rounding difference — they abandoned the whole tool rather than investigate. Explaining the number mattered as much as showing it."
-        },
-        {
-          "title": "Reports leave the product",
-          "body": "Almost every report ended up pasted into a slide or an email. Export was treated as an afterthought in the old design and it was the actual final step of the job."
-        }
-      ]
-    },
-    "process": [
-      {
-        "heading": "Watching people fail",
-        "body": "We ran twelve sessions with existing customers and recorded every moment of hesitation. Rather than asking what they wanted, we asked them to answer a question they'd genuinely had that week using the current tool. The failure points were consistent enough that we stopped recruiting after session ten.",
-        "bullets": [
-          "Sessions were 45 minutes, task-based, with no prototype shown",
-          "Two engineers observed live from session four onwards",
-          "Every hesitation over three seconds was timestamped and tagged"
-        ],
-        "image": "process-research",
-        "imageAlt": "Research wall of interview notes and tagged findings"
-      },
-      {
-        "heading": "Mapping the question, not the feature",
-        "body": "We rewrote the information architecture around user questions instead of data objects. \"Shipments\" and \"Carriers\" became \"On-time performance\" and \"Carrier scorecard\". This reframing did more for findability than any visual change that followed.",
-        "bullets": [
-          "Card sort with 18 customers to name the five default reports",
-          "Old navigation had 4 levels; the new one has 2",
-          "Every report got a one-line plain-language definition"
-        ],
-        "image": "process-wireframes",
-        "imageAlt": "Low fidelity wireframe sketches of the reporting layout"
-      },
-      {
-        "heading": "Answers, not builders",
-        "body": "We inverted the model. The tool now opens with the five reports that cover 80% of asks, each fully editable in place. Building from scratch is still there — one click away, for the 6% who use it. Filters became visible chips above the chart instead of a hidden side panel, so the state of the report is always readable.",
-        "bullets": [
-          "Default report loads with the user's own data, not a sample",
-          "Every edit is non-destructive; the original is one undo away",
-          "Custom builder reachable from any report via \"Start from this\""
-        ],
-        "image": "process-explorations",
-        "imageAlt": "High fidelity interface explorations for the reporting screen"
-      },
-      {
-        "heading": "Designing for real data",
-        "body": "Every prototype was wired to a production data snapshot behind a feature flag. That killed a dozen layouts that only worked with tidy numbers, and surfaced the loading, empty and error states early enough to design them properly rather than bolt them on.",
-        "bullets": [
-          "Six-week accounts, million-row accounts and brand-new accounts all tested",
-          "Skeleton states designed per chart type, not one generic spinner",
-          "Every metric gained a tooltip explaining its exact definition and timezone"
-        ],
-        "image": "process-system",
-        "imageAlt": "Design token swatches and chart specimens for the reporting system"
-      },
-      {
-        "heading": "Testing under time pressure",
-        "body": "We ran unmoderated tests where participants had two minutes to answer a real question, mimicking the pre-meeting scramble the analytics is actually used for. Variants that tested well in relaxed sessions fell apart here — which is why the final design puts the export button in the header rather than the overflow menu.",
-        "bullets": [
-          "Five variants, 60 participants, two-minute time limit",
-          "Success measured as correct answer, not task completion",
-          "Export moved from a menu to a persistent header action"
-        ],
-        "image": "process-testing",
-        "imageAlt": "Participant using the reporting prototype during a usability test"
-      },
-      {
-        "heading": "Shipping in slices",
-        "body": "We released behind a flag to 5% of accounts, then 25%, then everyone, over eleven weeks. Saved reports from the old builder were migrated automatically and kept working; the old interface stayed reachable for two release cycles so nobody was forced across mid-quarter.",
-        "bullets": [
-          "Zero-downtime migration of 2,400 saved reports",
-          "Opt-back-out available for two cycles, used by 4% of accounts",
-          "Weekly metric review with support ticket tagging as a leading signal"
-        ],
-        "image": "process-final",
-        "imageAlt": "Final reporting screens presented as a layered composition"
-      }
-    ],
-    "decisions": [
-      {
-        "title": "Defaults over configuration",
-        "body": "We chose five opinionated defaults instead of a smarter builder. It meant saying no to per-team custom homepages, which was the loudest request — but the data said configuration was the thing people were failing at, not the thing they wanted."
-      },
-      {
-        "title": "Explain every number",
-        "body": "Each metric carries its definition, timezone and refresh time inline. It adds visual weight, and it is the single change most cited in post-launch interviews as the reason people trusted the new tool."
-      },
-      {
-        "title": "Keep the power user path",
-        "body": "The custom builder survived, deliberately unimproved. It serves 6% of usage and rebuilding it would have doubled the project. Naming that trade-off early kept scope honest."
-      }
-    ],
-    "results": [
-      { "metric": "-64%", "label": "Time to first insight" },
-      { "metric": "3.1x", "label": "Weekly report creation" },
-      { "metric": "-41%", "label": "Reporting support tickets" }
-    ],
-    "outcome": "Shipped in phases over six months with no drop in retention during migration. Reporting went from the most-complained-about surface to the second most-used, and it now appears in the sales demo — which it never did before.",
-    "testimonial": {
-      "quote": "The first version of this tool made me feel stupid. The new one just answers the question and lets me get on with my morning.",
-      "author": "Operations lead, logistics customer (450 seats)"
-    },
-    "learnings": [
-      "Bring engineers into research in week two, not month four.",
-      "Prototype against production data or you are designing a fantasy.",
-      "A two-page findings memo gets read; a fifty-slide deck gets skimmed."
-    ],
-    "reflection": "I'd bring engineering into the research sessions sooner. The two engineers who watched sessions in month four became the strongest advocates for the redesign — that should have happened in week two. I'd also have defined the trust metric up front; we measured speed carefully and trust anecdotally, and trust turned out to be the thing that moved."
-  },
-  {
     "slug": "Art Gallery of Ontario",
     "title": "Designing Beyond the Gallery Walls",
     "subtitle": "Mixed methods research project investigating and ultimately redesigning the Art Gallery of Ontario’s (AGO) digital and physical environments",
@@ -432,5 +286,151 @@
       "Track adoption per component and treat low numbers as your problem."
     ],
     "reflection": "Naming took longer than building. If I did it again I'd spend the first week purely on the token vocabulary with both design and engineering in the room, and I'd set up adoption tracking before shipping the first component rather than two months in."
+  },
+  {
+    "slug": "InterSlice Agency",
+    "title": "Kwavoo: Crafting a better bartending experience",
+    "subtitle": "Created a brand identity and creative strategy which I used to develop a scalable design system and component library for Kwavoo, a forthcoming bartending app",
+    "year": "2026",
+    "role": "UI / UX Designer",
+    "timeline": "4 months",
+    "team": "1 Designer, 1 Project Manager",
+    "tools": ["Figma", "Cursor"],
+    "featured": true,
+    "comingSoon": true,
+    "cover": "case-1",
+    "overview": "Northwind's reporting tool was powerful and unloved. We rebuilt it around the three questions users actually asked, and cut time-to-first-insight from minutes to seconds.",
+    "context": "Northwind sells an operations platform to mid-market logistics companies. Reporting is the surface executives see, so it sells the product — but it was built as an internal query tool and never revisited. When I joined, reporting had the lowest satisfaction score of any surface and the highest support volume.",
+    "problem": "Users could build any report they wanted — which meant most built none. Support tickets were dominated by \"how do I see X?\", and 70% of sessions ended on the empty builder screen.",
+    "problemPoints": [
+      "70% of reporting sessions ended without a report being created",
+      "Median time to first insight was 4 minutes 20 seconds",
+      "Reporting generated 31% of all support tickets while being 9% of usage",
+      "Three separate export paths produced three differently formatted CSVs"
+    ],
+    "goals": [
+      "Get a useful answer on screen within ten seconds of opening reporting",
+      "Cut reporting support volume without removing power-user capability",
+      "Ship incrementally, with no migration cliff for existing saved reports"
+    ],
+    "research": {
+      "summary": "Twelve moderated sessions with existing customers, a 400-response in-product survey, and three weeks of session-replay review. We coded everything in Dovetail and shared a two-page findings memo — not a fifty-slide deck.",
+      "findings": [
+        {
+          "title": "Nobody wants a blank canvas",
+          "body": "Every participant hesitated at the empty builder. Nine of twelve asked some version of \"can you just show me the normal one?\" — they wanted a starting answer they could adjust, not a construction kit."
+        },
+        {
+          "title": "Five questions cover most of the work",
+          "body": "Across 2,400 saved reports, 81% were minor variations on five queries: on-time rate, cost per lane, exception volume, carrier scorecard and weekly throughput."
+        },
+        {
+          "title": "Trust breaks at the edges",
+          "body": "When numbers disagreed with a user's own spreadsheet — usually a timezone or rounding difference — they abandoned the whole tool rather than investigate. Explaining the number mattered as much as showing it."
+        },
+        {
+          "title": "Reports leave the product",
+          "body": "Almost every report ended up pasted into a slide or an email. Export was treated as an afterthought in the old design and it was the actual final step of the job."
+        }
+      ]
+    },
+    "process": [
+      {
+        "heading": "Watching people fail",
+        "body": "We ran twelve sessions with existing customers and recorded every moment of hesitation. Rather than asking what they wanted, we asked them to answer a question they'd genuinely had that week using the current tool. The failure points were consistent enough that we stopped recruiting after session ten.",
+        "bullets": [
+          "Sessions were 45 minutes, task-based, with no prototype shown",
+          "Two engineers observed live from session four onwards",
+          "Every hesitation over three seconds was timestamped and tagged"
+        ],
+        "image": "process-research",
+        "imageAlt": "Research wall of interview notes and tagged findings"
+      },
+      {
+        "heading": "Mapping the question, not the feature",
+        "body": "We rewrote the information architecture around user questions instead of data objects. \"Shipments\" and \"Carriers\" became \"On-time performance\" and \"Carrier scorecard\". This reframing did more for findability than any visual change that followed.",
+        "bullets": [
+          "Card sort with 18 customers to name the five default reports",
+          "Old navigation had 4 levels; the new one has 2",
+          "Every report got a one-line plain-language definition"
+        ],
+        "image": "process-wireframes",
+        "imageAlt": "Low fidelity wireframe sketches of the reporting layout"
+      },
+      {
+        "heading": "Answers, not builders",
+        "body": "We inverted the model. The tool now opens with the five reports that cover 80% of asks, each fully editable in place. Building from scratch is still there — one click away, for the 6% who use it. Filters became visible chips above the chart instead of a hidden side panel, so the state of the report is always readable.",
+        "bullets": [
+          "Default report loads with the user's own data, not a sample",
+          "Every edit is non-destructive; the original is one undo away",
+          "Custom builder reachable from any report via \"Start from this\""
+        ],
+        "image": "process-explorations",
+        "imageAlt": "High fidelity interface explorations for the reporting screen"
+      },
+      {
+        "heading": "Designing for real data",
+        "body": "Every prototype was wired to a production data snapshot behind a feature flag. That killed a dozen layouts that only worked with tidy numbers, and surfaced the loading, empty and error states early enough to design them properly rather than bolt them on.",
+        "bullets": [
+          "Six-week accounts, million-row accounts and brand-new accounts all tested",
+          "Skeleton states designed per chart type, not one generic spinner",
+          "Every metric gained a tooltip explaining its exact definition and timezone"
+        ],
+        "image": "process-system",
+        "imageAlt": "Design token swatches and chart specimens for the reporting system"
+      },
+      {
+        "heading": "Testing under time pressure",
+        "body": "We ran unmoderated tests where participants had two minutes to answer a real question, mimicking the pre-meeting scramble the analytics is actually used for. Variants that tested well in relaxed sessions fell apart here — which is why the final design puts the export button in the header rather than the overflow menu.",
+        "bullets": [
+          "Five variants, 60 participants, two-minute time limit",
+          "Success measured as correct answer, not task completion",
+          "Export moved from a menu to a persistent header action"
+        ],
+        "image": "process-testing",
+        "imageAlt": "Participant using the reporting prototype during a usability test"
+      },
+      {
+        "heading": "Shipping in slices",
+        "body": "We released behind a flag to 5% of accounts, then 25%, then everyone, over eleven weeks. Saved reports from the old builder were migrated automatically and kept working; the old interface stayed reachable for two release cycles so nobody was forced across mid-quarter.",
+        "bullets": [
+          "Zero-downtime migration of 2,400 saved reports",
+          "Opt-back-out available for two cycles, used by 4% of accounts",
+          "Weekly metric review with support ticket tagging as a leading signal"
+        ],
+        "image": "process-final",
+        "imageAlt": "Final reporting screens presented as a layered composition"
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Defaults over configuration",
+        "body": "We chose five opinionated defaults instead of a smarter builder. It meant saying no to per-team custom homepages, which was the loudest request — but the data said configuration was the thing people were failing at, not the thing they wanted."
+      },
+      {
+        "title": "Explain every number",
+        "body": "Each metric carries its definition, timezone and refresh time inline. It adds visual weight, and it is the single change most cited in post-launch interviews as the reason people trusted the new tool."
+      },
+      {
+        "title": "Keep the power user path",
+        "body": "The custom builder survived, deliberately unimproved. It serves 6% of usage and rebuilding it would have doubled the project. Naming that trade-off early kept scope honest."
+      }
+    ],
+    "results": [
+      { "metric": "-64%", "label": "Time to first insight" },
+      { "metric": "3.1x", "label": "Weekly report creation" },
+      { "metric": "-41%", "label": "Reporting support tickets" }
+    ],
+    "outcome": "Shipped in phases over six months with no drop in retention during migration. Reporting went from the most-complained-about surface to the second most-used, and it now appears in the sales demo — which it never did before.",
+    "testimonial": {
+      "quote": "The first version of this tool made me feel stupid. The new one just answers the question and lets me get on with my morning.",
+      "author": "Operations lead, logistics customer (450 seats)"
+    },
+    "learnings": [
+      "Bring engineers into research in week two, not month four.",
+      "Prototype against production data or you are designing a fantasy.",
+      "A two-page findings memo gets read; a fifty-slide deck gets skimmed."
+    ],
+    "reflection": "I'd bring engineering into the research sessions sooner. The two engineers who watched sessions in month four became the strongest advocates for the redesign — that should have happened in week two. I'd also have defined the trust metric up front; we measured speed carefully and trust anecdotally, and trust turned out to be the thing that moved."
   }
 ]

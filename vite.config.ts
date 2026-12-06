@@ -3,6 +3,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import type { Rolldown } from "vite";
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
@@ -11,7 +12,7 @@ export default defineConfig(({ isSsrBuild }) => ({
       hooks: {
         "rollup:before": (_nitro, config) => {
           const onwarn = config.onwarn;
-          config.onwarn = (warning, warn) => {
+          config.onwarn = (warning: Rolldown.RollupLog, warn: Rolldown.LoggingFunction) => {
             if (warning.code === "INEFFECTIVE_DYNAMIC_IMPORT") return;
             onwarn?.(warning, warn);
           };
@@ -27,7 +28,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   build: isSsrBuild
-    ? undefined
+    ? {}
     : {
         rollupOptions: {
           output: {

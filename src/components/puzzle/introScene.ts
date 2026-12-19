@@ -1,7 +1,7 @@
 /**
  * The homepage intro, as approved in the lab:
- * idle (breathing, soft press under the cursor, lean towards the cursor, drifting light, floating piece that reacts to hover)
- * → click the floating piece → magnet snap → ripple → erratic burst (slow motion) → pieces fall off the screen.
+ * the puzzle appears complete (breathing, soft press under the cursor, lean towards the cursor, drifting light)
+ * and bursts straight away: erratic burst (slightly slowed) → pieces fall off the screen.
  * In the burst a few pieces are thrown high (never past the top), and the placed piece is thrown out of the top
  * of the screen; it drops back in beside "problem solver" once the site appears (HeadlinePiece).
  */
@@ -15,8 +15,8 @@ import type { PieceHandoff } from "./shared";
 
 const D = 10; // camera distance
 const SPACE = 0.18; // white space around the puzzle (share of the screen on each side)
-const SIDE = 1.3; // gap from the puzzle's right edge to the floating piece
-const BURST_SPEED = 0.6; // 1 = original pace; lower = the same burst in slow motion
+const SIDE = 1.3; // room once kept beside the puzzle for a floating piece; kept so the puzzle stays the approved size
+const BURST_SPEED = 0.75; // 1 = original pace; lower = the same burst in slow motion
 const G = -24;
 
 type Piece = Mesh & {
@@ -28,7 +28,6 @@ type Piece = Mesh & {
 };
 
 export type IntroCallbacks = {
-  onPlaced?: () => void;
   onBurst?: () => void;
   onDone?: () => void;
   /** Where the placed piece will end up (the slot beside "problem solver"), so it is thrown out towards it. */
@@ -65,12 +64,9 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
     wall.add(m);
     if (p.r === MISSING.r && p.c === MISSING.c) {
       home.copy(m.position);
-      m.position.set(COLS / 2 + SIDE, home.y, 0.25);
-      m.rotation.set(0.12, -0.25, 0.15);
       spare = m;
     } else tiles.push(m);
   }
-  const spareY = spare.position.y;
 
   let vh = 0;
   const fit = () => {
@@ -92,24 +88,14 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
   let inside = false;
   const onMove = (e: PointerEvent) => { mouse.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1); inside = true; };
   const onLeave = () => { inside = false; };
-  const overSpare = () => { ray.setFromCamera(mouse, cam); return ray.intersectObject(spare).length > 0; };
-  let phase: "idle" | "snap" | "ripple" | "burst" | "done" = "idle";
-  let t0 = 0, landT = 0, rippleEnd = 0;
-  const from = new Vector3(), rot0 = new Euler();
-  const onClick = (e: MouseEvent) => {
-    if (phase !== "idle") return;
-    onMove(e as PointerEvent);
-    if (!overSpare()) return;
-    phase = "snap"; t0 = clock(); from.copy(spare.position); rot0.copy(spare.rotation);
-    canvas.style.cursor = "";
-  };
+  let phase: "idle" | "burst" | "done" = "idle";
+  let t0 = 0;
   window.addEventListener("pointermove", onMove);
   document.addEventListener("pointerleave", onLeave);
-  canvas.addEventListener("click", onClick);
 
   const start = performance.now();
   const clock = () => (performance.now() - start) / 1000;
-  let last = 0, lx = 0, ly = 0, press = 0, spareHover = 0, raf = 0;
+  let last = 0, lx = 0, ly = 0, press = 0, raf = 0;
   const wander = (t: number, seed: number) => Math.sin(t * 0.071 + seed) * 0.5 + Math.sin(t * 0.113 + seed * 2.3) * 0.3 + Math.sin(t * 0.049 + seed * 4.1) * 0.2;
   const smooth = (e0: number, e1: number, x: number) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
   const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -235,22 +221,6 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
     }
     if (phase === "done") return;
 
-    if (phase === "snap") {
-      // magnet: starts slow, speeds up as it nears the hole
-      const p = Math.min(1, (now - t0) / 0.7), e = Math.pow(p, 2.4);
-      spare.position.lerpVectors(from, home, e);
-      spare.rotation.set(rot0.x * (1 - e), rot0.y * (1 - e), rot0.z * (1 - e));
-      spare.scale.setScalar(1 + spareHover * 0.08 * (1 - e));
-      if (p >= 1) {
-        phase = "ripple"; landT = now;
-        spare.position.copy(home); spare.rotation.set(0, 0, 0); spare.scale.setScalar(1);
-        spare.userData.s = 0.6; spare.userData.v = 0;
-        tiles.push(spare);
-        rippleEnd = Math.max(...tiles.map((m) => m.position.distanceTo(home))) * 0.09 + 0.6;
-        cb.onPlaced?.();
-      }
-    }
-
     // soft press: where the cursor meets the flat wall (not the pieces, so it can't flicker between them)
     let px = 1e9, py = 1e9;
     const pressOn = inside && phase === "idle";
@@ -267,12 +237,7 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
       let target = 1 + Math.sin(now * 1.1 + u.c * 0.6 + u.r * 0.45) * 0.05; // breathing
       const d = Math.hypot(m.position.x - px, m.position.y - py);
       target -= 0.45 * press * (1 - smooth(0.3, 1.6, d));
-      if (phase === "ripple") {
-        const tau = now - landT - m.position.distanceTo(home) * 0.09;
-        if (tau > 0 && tau < 0.6) target += 0.4 * Math.sin((Math.PI * tau) / 0.6);
-      }
-      u.s += (target - u.s) * (phase === "ripple" ? 1 - Math.exp(-dt * 14) : ease);
-      if (m === spare && phase === "ripple") { u.v = u.v * 0.8 + (target - u.s) * 0.25; u.s += u.v; } // landing bounce
+      u.s += (target - u.s) * ease;
       m.scale.z = u.s;
       // pieces around the cursor tip gently inwards, like a cushion being pressed
       const dx = m.position.x - px, dy = m.position.y - py;
@@ -282,21 +247,6 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
       m.rotation.x = u.rx; m.rotation.y = u.ry;
     }
 
-    if (phase === "idle") {
-      // the floating piece bobs, and lifts and turns towards you on hover
-      const over = inside && overSpare();
-      canvas.style.cursor = over ? "pointer" : "";
-      spareHover += ((over ? 1 : 0) - spareHover) * (1 - Math.exp(-dt * 8));
-      spare.position.y = spareY + Math.sin(now * 1.6) * 0.1;
-      spare.position.z = 0.25 + spareHover * 0.5;
-      spare.rotation.set(
-        0.12 - spareHover * 0.1 - mouse.y * 0.15 * spareHover,
-        -0.25 + spareHover * 0.15 + mouse.x * 0.2 * spareHover,
-        0.15 + Math.sin(now * 0.9) * 0.05,
-      );
-      spare.scale.setScalar(1 + spareHover * 0.08);
-    }
-    if (phase === "ripple" && now - landT > rippleEnd + 0.35) startBurst(now);
 
     // drifting light that also follows the cursor; broad and angled, never a visible spot
     lx += ((inside ? mouse.x : 0) - lx) * ease * 0.6;
@@ -310,13 +260,17 @@ export function createIntro(canvas: HTMLCanvasElement, pieces: PieceBuffers[], c
   }
   frame();
 
+  // the puzzle appears complete and bursts straight away
+  tiles.push(spare);
+  const autoBurst = window.setTimeout(() => { if (phase === "idle") startBurst(clock()); }, 30);
+
   return {
     dispose() {
+      window.clearTimeout(autoBurst);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", fit);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
-      canvas.removeEventListener("click", onClick);
       wall.traverse((o) => { if (o instanceof Mesh) o.geometry.dispose(); });
       mat.dispose();
       scene.environment?.dispose();

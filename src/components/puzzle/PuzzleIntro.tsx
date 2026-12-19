@@ -11,7 +11,7 @@ const REVEAL_MS = 700;
 
 export function PuzzleIntro() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  // "loading" → "ready" (puzzle visible) → "falling" (burst; pieces fall away over the plain backdrop)
+  // "loading" → "ready" (puzzle visible, bursting at once) → "falling" (pieces fall away over the plain backdrop)
   // → "revealing" (all pieces gone; the backdrop fades and the site appears) → "gone"
   const [stage, setStage] = useState<"loading" | "ready" | "falling" | "revealing" | "gone">("loading");
   const disposeRef = useRef<() => void>(() => {});
@@ -62,13 +62,12 @@ export function PuzzleIntro() {
 
   if (stage === "gone") return null;
   const revealing = stage === "revealing";
-  const playing = stage === "loading" || stage === "ready";
 
   return (
     <div
       className="puzzle-intro fixed inset-0 z-[90]"
       style={{ pointerEvents: revealing ? "none" : "auto" }}
-      aria-label="Intro: click the floating puzzle piece to complete the puzzle"
+      aria-label="Intro animation: a puzzle bursts apart to reveal the site"
     >
       {/* backdrop: the site's background and glows; fades away once every piece has fallen out of view */}
       <div
@@ -82,18 +81,9 @@ export function PuzzleIntro() {
       </div>
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 h-full w-full transition-opacity duration-700"
+        className="absolute inset-0 h-full w-full transition-opacity duration-150"
         style={{ opacity: stage === "loading" ? 0 : 1 }}
       />
-      {playing && (
-        <button
-          type="button"
-          className="btn-secondary type-small absolute right-5 top-5"
-          onClick={() => { sendIntroSignal({ kind: "seat" }); setStage("gone"); }}
-        >
-          Skip intro
-        </button>
-      )}
     </div>
   );
 }

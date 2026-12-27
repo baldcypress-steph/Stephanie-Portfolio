@@ -69,7 +69,9 @@ function Home() {
             <p className="mt-6 max-w-[55ch] type-lead text-muted-foreground">
               {site.role} based in {site.location}.
             </p>
-
+            <TextLink to="/about" hash="puzzles" showArrow className="mt-6 type-body">
+              {site.about.puzzle.heading}
+            </TextLink>
           </div>
         </section>
 

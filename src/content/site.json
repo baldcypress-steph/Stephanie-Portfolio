@@ -16,6 +16,16 @@
       "As a third year Bachelor of Design (User Experience) student at Humber Polytechnic, I'm driven by my lifelong fascination with solving complex problems, which even led me to start a Fermi club in High School. My design approach involves rigorous research and creative, imaginative exploration - the ideation phase is where I thrive!",
       "Beyond UX, I am a voracious reader, perpetually trying to cultivate the perfect balance between nonfiction, classic literature, and literary fiction (both English & translated), volunteering at the Humber Arboretum (I am an outdoor education, arboriculture and ornithology enthusiast), volunteering with FLAP, going to the gym, and working as a student assistant in the Humber Library (the intersection of library science and UX is so exciting to me!)."
     ],
+    "puzzle": {
+      "heading": "Why all the puzzles?",
+      "paragraphs": [
+        "My beloved grandfather gave me a wooden spherical puzzle, because he knew how much I love solving problems.",
+        "I rebuilt it in 3D so you can try it too."
+      ],
+      "button": "Try the puzzle",
+      "imageAlt": "A 3D sphere made of twelve interlocking pieces.",
+      "pageIntro": "A 3D version of the wooden puzzle my grandfather gave me."
+    },
     "experience": [
       {
         "role": "UI / UX Designer",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { site, portrait, landscape1, landscape2, landscape3, landscape4 } from "@/lib/content";
+import { site, portrait, spherePuzzle, landscape1, landscape2, landscape3, landscape4 } from "@/lib/content";
 
 const title = `About — ${site.name}`;
 const description = site.about.paragraphs[0]?.slice(0, 155) ?? site.tagline;
@@ -196,6 +196,37 @@ function About() {
             />
           </figure>
         </div>
+
+        <section
+          id="puzzles"
+          className="mt-20 grid scroll-mt-20 items-center gap-8 border-t border-border/60 pt-12 sm:grid-cols-2 sm:gap-12"
+        >
+          <div>
+            <h2 className="type-h2 text-foreground">
+              {about.puzzle.heading}
+            </h2>
+            <div className="mt-6 space-y-5">
+              {about.puzzle.paragraphs.map((p) => (
+                <p key={p} className="type-body text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <Button asChild variant="pill" size="pill" className="mt-8">
+              <Link to="/puzzle">{about.puzzle.button}</Link>
+            </Button>
+          </div>
+          <figure className="overflow-hidden rounded-2xl border border-white/60 shadow-card">
+            <img
+              src={spherePuzzle}
+              alt={about.puzzle.imageAlt}
+              width={1100}
+              height={935}
+              loading="lazy"
+              className="h-auto w-full"
+            />
+          </figure>
+        </section>
 
         <section className="mt-20 border-t border-border/60 pt-12">
           <h2 className="type-h2 text-foreground">

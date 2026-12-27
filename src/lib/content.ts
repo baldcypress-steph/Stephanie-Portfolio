@@ -19,6 +19,7 @@ const covers: Record<string, string> = {
 };
 
 export const portrait = "/portrait-1204.jpg";
+export const spherePuzzle = "/sphere/sphere-puzzle.jpg";
 export const landscape1 = "/landscape1.JPG";
 export const landscape2 = "/landscape2.JPG";
 export const landscape3 = "/landscape3.JPG";
@@ -39,6 +40,7 @@ export type Site = {
   about: {
     portraitAlt: string;
     paragraphs: string[];
+    puzzle: { heading: string; paragraphs: string[]; button: string; imageAlt: string; pageIntro: string };
     experience: Experience[];
     skills: SkillGroup[];
     currently: string[];

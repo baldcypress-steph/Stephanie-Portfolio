@@ -216,16 +216,14 @@ function About() {
               <Link to="/puzzle">{about.puzzle.button}</Link>
             </Button>
           </div>
-          <figure className="overflow-hidden rounded-2xl border border-white/60 shadow-card">
-            <img
-              src={spherePuzzle}
-              alt={about.puzzle.imageAlt}
-              width={1100}
-              height={935}
-              loading="lazy"
-              className="h-auto w-full"
-            />
-          </figure>
+          <img
+            src={spherePuzzle}
+            alt={about.puzzle.imageAlt}
+            width={1005}
+            height={953}
+            loading="lazy"
+            className="h-auto w-56 justify-self-center sm:w-64"
+          />
         </section>
 
         <section className="mt-20 border-t border-border/60 pt-12">

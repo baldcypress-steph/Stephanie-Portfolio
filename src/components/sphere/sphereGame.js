@@ -140,9 +140,19 @@ function takeOut(G, d) {
   const A = [...G]; say(A.length > 1 ? `${A.length} pieces came out together: ${A.map((i) => P[i].name).join(' and ')}.` : `The ${P[A[0]].name} is out.`);
   change(game.remove(S, new Set(G), phase !== 'apart'), A, d, true);
 }
-function shift(G, d, n) { say(phase === 'apart' ? 'Something shifted. See what can move now.' : 'Shifted. See what fits now.'); change(game.slide(S, G, d, n), [], null); }
-function putIn(k, fromRail) { for (const i of k.A) if (!fromRail) P[i].turn = LEVEL.clone(); say(`The ${k.A.length > 1 ? 'crossbow' : P[k.A[0]].name} is in.`); change(game.place(S, k), k.A, k.d, false, fromRail); }
-function join(auto) { if (auto) for (const k of BOW) P[k].turn = P[BOW[1]].turn.clone(); say('You made the crossbow. It goes in last, as one piece.'); change({ ...S, joined: true }, [], null); }
+function shift(G, d, n) {
+  const next = game.slide(S, G, d, n);
+  say(phase === 'apart' ? 'Something shifted. See what can move now.' : next.work.length === N - 2 && game.isHome(next) ? `Lined up again. ${S.joined ? 'Now push the crossbow in.' : 'Now join the last two pieces to make the crossbow.'}` : 'Shifted. See what fits now.');
+  change(next, [], null); nudge();
+}
+// ten pieces in, but the middle is still pushed to one side: the crossbow can't go in until it slides back, so point that out
+const lopsided = () => phase === 'build' && S.work.length === N - 2 && !S.work.some((i) => BOW.includes(i)) && !game.isHome(S);
+function nudge(lead = '') {
+  const h = lopsided() && game.wayHome(S); if (!h) return false;
+  hint = h; say(`${lead}The middle is still pushed to one side. Slide the highlighted pieces back along the arrow.`); refresh(); return true;
+}
+function putIn(k, fromRail) { for (const i of k.A) if (!fromRail) P[i].turn = LEVEL.clone(); say(`The ${k.A.length > 1 ? 'crossbow' : P[k.A[0]].name} is in.`); change(game.place(S, k), k.A, k.d, false, fromRail); nudge(`The ${P[k.A[0]].name} is in. `); }
+function join(auto) { if (auto) for (const k of BOW) P[k].turn = P[BOW[1]].turn.clone(); say('You made the crossbow. It goes in last, as one piece.'); change({ ...S, joined: true }, [], null); nudge('You made the crossbow. '); }
 function lift(i) { say(`The ${P[i].name} is back on the table.`); change(game.remove(S, new Set([i]), true), [i], [0, 0, 1], true); }
 // twins are the same shape, so either can take the other's place: trade them without anything visibly jumping
 function trade(i, j) {
@@ -248,8 +258,11 @@ function drop(e) {
   chosen = g.A[0];
   const over = new THREE.Vector2(e.clientX, e.clientY).distanceTo(screen(new THREE.Vector3())) < screen(new THREE.Vector3()).distanceTo(screen(V([0, 0, 7])));
   if (over) {
-    if (g.docks.length) say(easy ? 'It can go in now. Try bringing it in from another side.' : 'Right way round. Now find the side it slides in from.');
-    else if (g.A.length > 1) say(S.work.length === N - 2 && game.isHome(S) ? WRONG : 'The crossbow goes in last, once the other ten pieces are in and lined up.');
+    if (easy && g.docks.length) {                                     // easy: letting go anywhere on the sphere is enough
+      const k = g.docks[0], j = k.A[0]; if (k.A.length === 1 && j !== g.A[0]) trade(g.A[0], j); for (const i of k.A) level(i); putIn(k); return;
+    }
+    if (g.docks.length) say('Right way round. Now find the side it slides in from.');
+    else if (g.A.length > 1) { if (!nudge("The crossbow doesn't fit yet. ")) say(S.work.length === N - 2 && game.isHome(S) ? WRONG : 'The crossbow goes in last, once the other ten pieces are in and lined up.'); }
     else if (BOW.includes(g.A[0]) && !loose(twin[g.A[0]] ?? -1)) say('That one goes in last, as half of the crossbow. Join it to its partner on the table first.');
     else say(docksFor(g.A, true).length ? WRONG : NOTYET);
   }
@@ -296,7 +309,7 @@ P.forEach((p, i) => {
     if (inBall(i)) { if (S.work.length === 1) lift(i); return; }
     const A = S.joined && BOW.includes(i) ? [...BOW] : [i], k = docksFor(A)[0], pal = A.length > 1 ? undefined : partner(i)[0];
     if (k) { if (A.length === 1) { const fits = looksLike(i, k.A[0]); if (k.A[0] !== i) trade(i, k.A[0]); level(k.A[0], fits); } else { const fits = bowReady(); BOW.forEach((j) => level(j, fits)); } putIn(k); }
-    else if (pal !== undefined && makeBow(i, pal)) return; else if (A.length > 1 && S.work.length < N - 2) say('The crossbow goes in last, once the other ten pieces are in and lined up.');
+    else if (pal !== undefined && makeBow(i, pal)) return; else if (A.length > 1 && nudge("The crossbow doesn't fit yet. ")) return; else if (A.length > 1 && S.work.length < N - 2) say('The crossbow goes in last, once the other ten pieces are in and lined up.');
     else say(docksFor(A, true).length || pal !== undefined ? WRONG : NOTYET);
   };
   b.onkeydown = (e) => {

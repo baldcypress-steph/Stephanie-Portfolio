@@ -59,6 +59,10 @@ export function makeGame(pieces) {
   function buildHint(S) {
     const core = S.work.filter((i) => ORDER.includes(i)), wide = S.work.includes(WIDE), bow = S.work.some((i) => BOW.includes(i));
     if (S.work.length === N) return wayHome(S) || takeOut(S);
+    if (!bow && wide && core.length === ORDER.length - 1) {          // the wide-gap bracket can go in before the last of the other nine
+      const p = ORDER.find((q) => !core.includes(q));
+      for (const i of [p, twin[p]]) if (i >= 0 && !S.work.includes(i) && !BOW.includes(i)) for (const k of docks([i], S)) { const T = place(S, k); if (isHome(T) || wayHome(T)) return { type: 'place', ...k }; }
+    }
     if (bow || (wide && core.length < ORDER.length) || !completable(core)) return { ...takeOut(S), wrong: true };
     if (core.length === ORDER.length && !wide) {
       const k = wideFits(S); if (k) return { type: 'place', ...k };
@@ -81,6 +85,6 @@ export function makeGame(pieces) {
   const remove = (S, G, keepBow) => settle({ work: S.work.filter((i) => !G.has(i)), off: S.off.map((o, i) => (G.has(i) ? ZERO : o)), joined: keepBow && G.size === 2 && BOW.every((i) => G.has(i)) ? true : S.joined });
   // the piece you grab, plus whatever it has to carry; null when it is held in place
   function pull(S, i, d) { const m = R.tryMove(S.off, S.work, i, d); return m && m.room && m.G.size <= S.work.length / 2 ? m : null; }
-  return { R, N, all, twin, BOW, ZERO, BASE: ORDER[0], plus, docks, buildHint, takeOut, isHome, solved, place, slide, remove, pull,
+  return { R, N, all, twin, BOW, ZERO, wayHome, BASE: ORDER[0], plus, docks, buildHint, takeOut, isHome, solved, place, slide, remove, pull,
     whole: () => ({ work: [...all], off: all.map(() => ZERO), joined: false }), loose: () => ({ work: [], off: all.map(() => ZERO), joined: false }) };
 }

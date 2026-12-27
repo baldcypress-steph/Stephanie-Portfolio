@@ -24,6 +24,12 @@ export const landscape1 = "/landscape1.JPG";
 export const landscape2 = "/landscape2.JPG";
 export const landscape3 = "/landscape3.JPG";
 export const landscape4 = "/landscape4.JPG";
+/** The doll-head avatar on the About page: resting face, eyes closed, smile (same size and framing). */
+export const avatarImages = {
+  base: "/doll/base.webp",
+  blink: "/doll/blink.webp",
+  smile: "/doll/smile.webp",
+};
 
 export type Social = { label: string; href: string };
 export type Experience = { role: string; company: string; period: string; summary: string };
@@ -39,6 +45,7 @@ export type Site = {
   socials: Social[];
   about: {
     portraitAlt: string;
+    avatar: { alt: string; greeting: string; hoverGreeting: string };
     paragraphs: string[];
     puzzle: { heading: string; paragraphs: string[]; button: string; imageAlt: string; pageIntro: string };
     experience: Experience[];

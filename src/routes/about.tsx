@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { DollHead } from "@/components/DollHead";
 import { site, portrait, spherePuzzle, landscape1, landscape2, landscape3, landscape4 } from "@/lib/content";
 
 const title = `About — ${site.name}`;
@@ -84,16 +85,20 @@ function About() {
         <div className="pointer-events-none absolute left-[-10%] top-[-5%] -z-10 h-[35%] w-[35%] rounded-full bg-purple-50/50 blur-[140px]" />
         <div className="pointer-events-none absolute bottom-[10%] right-[-5%] -z-10 h-[30%] w-[30%] rounded-full bg-blue-50/50 blur-[140px]" />
 
-        <div className="w-full">
-          <h1 className="type-display text-foreground">
-            About me
-          </h1>
-          <div className="mt-8 space-y-5">
-            {about.paragraphs.map((p, i) => (
-              <p key={i} className="type-body text-muted-foreground">
-                {renderAboutParagraph(p)}
-              </p>
-            ))}
+        {/* Intro with the doll-head avatar: on the right from md up, small and above "About me" on phones */}
+        <div className="grid w-full items-start gap-8 md:grid-cols-[minmax(0,1fr)_260px] md:gap-12">
+          <DollHead className="w-[150px] justify-self-start md:order-2 md:mt-2 md:w-[260px] md:justify-self-end" />
+          <div className="min-w-0 md:order-1">
+            <h1 className="type-display text-foreground">
+              About me
+            </h1>
+            <div className="mt-8 space-y-5">
+              {about.paragraphs.map((p, i) => (
+                <p key={i} className="type-body text-muted-foreground">
+                  {renderAboutParagraph(p)}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
 

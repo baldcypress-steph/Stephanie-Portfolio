@@ -28,12 +28,14 @@ export function DollHead({ className = "" }: { className?: string }) {
   const [extrasReady, setExtrasReady] = useState(false);
   const smilingRef = useRef(false);
   smilingRef.current = smiling;
+  // True while the head is on screen and the tab is in front (set by the animation effect)
+  const activeRef = useRef(false);
 
   // Blink every few seconds (not while smiling)
   useEffect(() => {
     let timer: number;
     const blink = (double: boolean) => {
-      if (smilingRef.current) return;
+      if (smilingRef.current || !activeRef.current) return;
       setBlinking(true);
       window.setTimeout(() => setBlinking(false), 130);
       if (double) window.setTimeout(() => blink(false), 260);
@@ -166,6 +168,26 @@ export function DollHead({ className = "" }: { className?: string }) {
       raf = requestAnimationFrame(frame);
     };
 
+    // Only animate while the head is on screen and the tab is in front
+    let ready = false;
+    let onScreen = true;
+    const sync = () => {
+      const run = ready && onScreen && document.visibilityState === "visible";
+      activeRef.current = run;
+      if (run && !raf) raf = requestAnimationFrame(frame);
+      if (!run && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+    const io = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (entry) onScreen = entry.isIntersecting;
+      sync();
+    });
+    io.observe(head);
+    document.addEventListener("visibilitychange", sync);
+
     let cancelled = false;
     img
       .decode()
@@ -174,13 +196,16 @@ export function DollHead({ className = "" }: { className?: string }) {
         if (cancelled) return;
         setExtrasReady(true);
         setup();
-        raf = requestAnimationFrame(frame);
+        ready = true;
+        sync();
       });
     window.addEventListener("pointermove", onMove);
     document.addEventListener("pointerleave", onLeave);
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
     };

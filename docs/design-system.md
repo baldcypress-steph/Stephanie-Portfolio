@@ -38,14 +38,14 @@ These ten styles are the only text styles on the site. Each one is a utility in 
 
 | Style | Font | Size | Weight | Line-height | Tracking | Use |
 | --- | --- | --- | --- | --- | --- | --- |
-| `type-display` | Unbounded | 36 → 60 (sm) → 72px (lg) | 400 | 0.95 | -0.025em | The one page title per page (`h1`): home hero, About, case study titles, 404 |
-| `type-h2` | Unbounded | 24 → 30px (md) | 400 | 1.15 | -0.025em | Section headings |
-| `type-h3` | Unbounded | 20px | 400 | 1.25 | -0.02em | Sub-sections, featured card titles, snapshot headlines, before/after titles |
-| `type-h4` | Unbounded | 16px | 400 | 1.3 | -0.01em | Titles inside small cards and lists, table headers, footer name |
+| `type-display` | Unbounded | 36 → 60 (sm) → 72px (lg) | 400 | 1.05 | -0.025em | The one page title per page (`h1`): home hero, About, case study titles, 404 |
+| `type-h2` | Unbounded | 24 → 30px (md) | 400 | 1.25 | -0.025em | Section headings |
+| `type-h3` | Unbounded | 20px | 400 | 1.35 | -0.02em | Sub-sections, featured card titles, snapshot headlines, before/after titles |
+| `type-h4` | Unbounded | 16px | 400 | 1.4 | -0.01em | Titles inside small cards and lists, table headers, footer name |
 | `type-lead` | DM Sans | 18 → 20px (sm) | 400 | 1.6 | 0 | Hero subtitles and intro paragraphs |
 | `type-quote` | Unbounded | 20px | 300 | 1.45 | -0.01em | Pull quotes, testimonials, bridge sentences between sections |
-| `type-body` | DM Sans | 16px | 400 | 1.7 | 0 | Paragraphs and lists |
-| `type-small` | DM Sans | 14px | 400 | 1.55 | 0 | UI text (nav, buttons, links, tabs), card descriptions, tables, dense card text |
+| `type-body` | DM Sans | 17px | 400 | 1.7 | 0 | Paragraphs and lists |
+| `type-small` | DM Sans | 15px | 400 | 1.65 | 0 | UI text (nav, buttons, links, tabs), card descriptions, tables, dense card text |
 | `type-caption` | DM Sans | 13px | 400 | 1.5 | 0 | Figure captions, attributions, hints, legends, journey map cells, tooltips |
 | `type-label` | DM Sans | 12px | 600 | 1.4 | 0.16em, uppercase | Eyebrows, metadata labels, "Key takeaway", "Why", "Before/After" |
 

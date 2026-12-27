@@ -116,7 +116,7 @@
   font-family: var(--font-display);
   font-size: 2.25rem; /* 36px */
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1.05;
   letter-spacing: -0.025em;
   text-wrap: balance;
 
@@ -133,7 +133,7 @@
   font-family: var(--font-display);
   font-size: 1.5rem; /* 24px */
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.25;
   letter-spacing: -0.025em;
 
   @media (width >= 48rem) {
@@ -145,7 +145,7 @@
   font-family: var(--font-display);
   font-size: 1.25rem; /* 20px */
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.35;
   letter-spacing: -0.02em;
 }
 
@@ -153,7 +153,7 @@
   font-family: var(--font-display);
   font-size: 1rem; /* 16px */
   font-weight: 400;
-  line-height: 1.3;
+  line-height: 1.4;
   letter-spacing: -0.01em;
 }
 
@@ -179,7 +179,7 @@
 
 @utility type-body {
   font-family: var(--font-sans);
-  font-size: 1rem; /* 16px */
+  font-size: 1.0625rem; /* 17px */
   font-weight: 400;
   line-height: 1.7;
   letter-spacing: 0;
@@ -187,9 +187,9 @@
 
 @utility type-small {
   font-family: var(--font-sans);
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.9375rem; /* 15px */
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.65;
   letter-spacing: 0;
 }
 

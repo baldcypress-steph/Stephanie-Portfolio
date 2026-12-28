@@ -205,9 +205,9 @@ function About() {
 
         <section
           id="puzzles"
-          className="mt-20 grid scroll-mt-20 items-center justify-items-center gap-8 border-t border-border/60 pt-12 sm:grid-cols-[minmax(0,30rem)_auto] sm:justify-start sm:gap-12 lg:gap-20"
+          className="mt-20 grid scroll-mt-20 items-center justify-items-center gap-8 border-t border-border/60 pt-12 sm:grid-cols-2 sm:gap-4"
         >
-          <div className="w-full">
+          <div className="w-full max-w-[30rem] justify-self-start">
             <h2 className="type-h2 text-foreground">
               {about.puzzle.heading}
             </h2>

@@ -19,7 +19,7 @@ const covers: Record<string, string> = {
 };
 
 export const portrait = "/portrait-1204.jpg";
-export const spherePuzzle = "/sphere/sphere-puzzle.webp";
+export const aboutSphere = "/sphere/about-sphere.webp";
 export const landscape1 = "/landscape1.JPG";
 export const landscape2 = "/landscape2.JPG";
 export const landscape3 = "/landscape3.JPG";

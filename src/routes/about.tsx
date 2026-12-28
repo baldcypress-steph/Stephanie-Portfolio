@@ -9,8 +9,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { AboutSphere } from "@/components/sphere/AboutSphere";
 import { DollHead } from "@/components/DollHead";
-import { site, portrait, spherePuzzle, landscape1, landscape2, landscape3, landscape4 } from "@/lib/content";
+import { site, portrait, landscape1, landscape2, landscape3, landscape4 } from "@/lib/content";
 
 const title = `About — ${site.name}`;
 const description = site.about.paragraphs[0]?.slice(0, 155) ?? site.tagline;
@@ -204,9 +205,9 @@ function About() {
 
         <section
           id="puzzles"
-          className="mt-20 grid scroll-mt-20 items-center gap-8 border-t border-border/60 pt-12 sm:grid-cols-2 sm:gap-12"
+          className="mt-20 grid scroll-mt-20 items-center justify-items-center gap-8 border-t border-border/60 pt-12 sm:grid-cols-[minmax(0,30rem)_auto] sm:justify-start sm:gap-12 lg:gap-20"
         >
-          <div>
+          <div className="w-full">
             <h2 className="type-h2 text-foreground">
               {about.puzzle.heading}
             </h2>
@@ -221,14 +222,7 @@ function About() {
               <Link to="/puzzle">{about.puzzle.button}</Link>
             </Button>
           </div>
-          <img
-            src={spherePuzzle}
-            alt={about.puzzle.imageAlt}
-            width={1005}
-            height={953}
-            loading="lazy"
-            className="h-auto w-56 justify-self-center sm:w-64"
-          />
+          <AboutSphere alt={about.puzzle.imageAlt} />
         </section>
 
         <section className="mt-20 border-t border-border/60 pt-12">

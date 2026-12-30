@@ -390,6 +390,10 @@
     display: none;
   }
 }
+/* A link straight to the work skips it too */
+html:has(#selected-work:target) .puzzle-intro {
+  display: none;
+}
 
 /* --- 5. Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {

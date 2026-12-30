@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { canPlayIntro, loadPieces, sendIntroSignal, type PieceHandoff } from "./shared";
 
 /**
@@ -16,7 +16,8 @@ export function PuzzleIntro() {
   const [stage, setStage] = useState<"loading" | "ready" | "falling" | "revealing" | "gone">("loading");
   const disposeRef = useRef<() => void>(() => {});
 
-  useEffect(() => {
+  // before the first paint, so a skipped intro never flashes
+  useLayoutEffect(() => {
     if (!canPlayIntro()) { setStage("gone"); return; }
     sendIntroSignal({ kind: "pending" });
     let handoff: PieceHandoff | null = null;

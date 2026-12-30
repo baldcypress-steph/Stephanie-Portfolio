@@ -23,10 +23,16 @@ export function loadPieces(): Promise<PieceBuffers[]> {
   return piecesPromise;
 }
 
-/** Desktop with a mouse, and motion allowed. Matches the CSS in styles.css that hides the intro elsewhere. */
+/** The intro greets people arriving at the homepage; once they've moved between pages it never plays (see router.tsx). */
+let movedBetweenPages = false;
+export const markMovedBetweenPages = () => { movedBetweenPages = true; };
+
+/** Desktop with a mouse, motion allowed, and not heading for a section (e.g. /#selected-work). Matches the CSS in styles.css that hides the intro elsewhere. */
 export const DESKTOP_QUERY = "(min-width: 768px) and (hover: hover) and (pointer: fine)";
 export const canPlayIntro = () =>
   typeof window !== "undefined" &&
+  !movedBetweenPages &&
+  !window.location.hash &&
   window.matchMedia(DESKTOP_QUERY).matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

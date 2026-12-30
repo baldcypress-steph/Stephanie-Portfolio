@@ -19,9 +19,8 @@ export function SiteHeader() {
       scrollToWork();
       return;
     }
-    void navigate({ to: "/" }).then(() => {
-      requestAnimationFrame(() => setTimeout(scrollToWork, 60));
-    });
+    // the hash tells the homepage to skip its intro and open at the work
+    void navigate({ to: "/", hash: "selected-work" });
   };
 
   return (
